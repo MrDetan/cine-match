@@ -1,7 +1,6 @@
 import { GENRES, ROOM_DECK_SEED } from './config.js';
 import {
   ensureAuth,
-  getCurrentUid,
   normalizeNameKey,
   saveUserProfile,
   recordVote,
@@ -9,6 +8,7 @@ import {
   clearMyVotes,
   setMovieWatched,
   createCustomMovie,
+  deleteCustomMovie,
   subscribeRoomData,
 } from './sync.js';
 import { SwipeDeckController } from './swipe.js';
@@ -49,11 +49,30 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function setPosterImage(imgEl, url, altText) {
+  if (!imgEl) return;
+  imgEl.alt = altText || '';
+  if (url) {
+    imgEl.classList.remove('is-fallback-icon');
+    imgEl.onerror = () => {
+      imgEl.onerror = null;
+      imgEl.classList.add('is-fallback-icon');
+      imgEl.src = './icon.svg';
+    };
+    imgEl.src = url;
+  } else {
+    imgEl.onerror = null;
+    imgEl.classList.add('is-fallback-icon');
+    imgEl.src = './icon.svg';
+  }
+}
+
 const state = {
   uid: null,
   userName: localStorage.getItem(STORAGE_NAME_KEY)?.trim() || '',
   nameKey: '',
   authReady: false,
+  subscribed: false,
   syncOnline: false,
   catalogLoaded: false,
   initialVotesLoaded: false,
@@ -66,8 +85,13 @@ const state = {
 
   // Local undo stack (array of movieIds swiped in this session)
   undoStack: [],
+  undoBusy: false,
   // Local optimistic overrides so swipes feel instant before Firestore roundtrip
   optimisticVotes: new Map(), // movieId -> 'like' | 'pass' | null (deleted)
+
+  // Deck render guard so remote snapshots never tear down a card mid-drag
+  renderedDeckKey: '',
+  pendingDeckRender: false,
 
   activeTab: 'swipe',
   matchesSubtab: 'unwatched',
@@ -79,6 +103,7 @@ const state = {
   showingMatchModal: false,
   detailMovieId: null,
   detailSource: 'swipe',
+  pendingDeleteCustomId: null,
   rouletteBusy: false,
 };
 
@@ -139,6 +164,7 @@ const els = {
   matchesEmptyTitle: document.getElementById('matches-empty-title'),
   matchesEmptyBody: document.getElementById('matches-empty-body'),
   btnMatchesGoSwipe: document.getElementById('btn-matches-go-swipe'),
+  btnMatchesShare: document.getElementById('btn-matches-share'),
 
   navSwipe: document.getElementById('nav-swipe'),
   navMatches: document.getElementById('nav-matches'),
@@ -171,11 +197,14 @@ const els = {
   detailSynopsis: document.getElementById('detail-synopsis'),
   detailDirectorWrap: document.getElementById('detail-director-wrap'),
   detailDirector: document.getElementById('detail-director'),
+  detailDeleteWrap: document.getElementById('detail-delete-wrap'),
+  btnDeleteCustomMovie: document.getElementById('btn-delete-custom-movie'),
   detailFooter: document.getElementById('detail-footer'),
 
   addMovieSheet: document.getElementById('add-movie-sheet'),
   btnCloseAdd: document.getElementById('btn-close-add'),
   addMovieForm: document.getElementById('add-movie-form'),
+  addYear: document.getElementById('add-year'),
   addMovieError: document.getElementById('add-movie-error'),
   btnSubmitMovie: document.getElementById('btn-submit-movie'),
 
@@ -185,6 +214,7 @@ const els = {
   profileNameInput: document.getElementById('profile-name-input'),
   profileNameError: document.getElementById('profile-name-error'),
   roomParticipantsList: document.getElementById('room-participants-list'),
+  btnShareLink: document.getElementById('btn-share-link'),
   btnAskReset: document.getElementById('btn-ask-reset'),
   resetConfirmBox: document.getElementById('reset-confirm-box'),
   btnCancelReset: document.getElementById('btn-cancel-reset'),
@@ -203,9 +233,30 @@ function showToast(message) {
   }, 2400);
 }
 
+async function shareRoomLink() {
+  const url = `${window.location.origin}${window.location.pathname}`;
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: 'CineMatch',
+        text: 'Entra a elegir películas juntos en CineMatch',
+        url,
+      });
+      return;
+    }
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(url);
+      showToast('Enlace copiado al portapapeles');
+      return;
+    }
+  } catch (err) {
+    if (err?.name === 'AbortError') return;
+  }
+  showToast(url);
+}
+
 // ==================== DERIVED DATA ====================
 function getAllMovies() {
-  // Custom movies added by either user always sit at the top so both see them right away
   return [...state.customMovies, ...state.baseMovies];
 }
 
@@ -215,20 +266,23 @@ function getMovieMap() {
   return map;
 }
 
+function buildProfileByUidMap() {
+  const map = new Map();
+  for (const p of state.profiles) {
+    if (p.uid && p.nameKey) {
+      map.set(p.uid, { name: p.name, nameKey: p.nameKey });
+    }
+  }
+  return map;
+}
+
 /**
- * Computes effective vote state per movie across all participants, deduplicated by nameKey
- * so the same person switching devices won't self-match.
+ * Computes effective vote state per movie across all participants, deduplicated by
+ * resolved nameKey so the same person renaming or switching devices won't self-match.
  */
 function computeVoteIndex() {
   const byMovie = new Map(); // movieId -> Map(nameKey -> { name, choice, uid, updatedAtMs })
-
-  // Map uid -> latest profile name/nameKey so renaming a user updates all their votes cleanly
-  const profileByUid = new Map();
-  for (const p of state.profiles) {
-    if (p.uid && p.nameKey) {
-      profileByUid.set(p.uid, { name: p.name, nameKey: p.nameKey });
-    }
-  }
+  const profileByUid = buildProfileByUidMap();
 
   for (const v of state.votes) {
     if (!v.movieId) continue;
@@ -271,6 +325,21 @@ function computeVoteIndex() {
   }
 
   return byMovie;
+}
+
+function getParticipantVoteCounts() {
+  const counts = new Map(); // nameKey -> { total, likes }
+  const voteIndex = computeVoteIndex();
+
+  for (const bucket of voteIndex.values()) {
+    for (const entry of bucket.values()) {
+      const cur = counts.get(entry.nameKey) || { total: 0, likes: 0 };
+      cur.total += 1;
+      if (entry.choice === 'like') cur.likes += 1;
+      counts.set(entry.nameKey, cur);
+    }
+  }
+  return counts;
 }
 
 function getMatchesAndLikes() {
@@ -328,7 +397,6 @@ function getRemainingDeck() {
   const all = getAllMovies();
 
   return all.filter((movie) => {
-    // Filter out movies already voted by current user (by nameKey)
     const bucket = voteIndex.get(movie.id);
     if (bucket && state.nameKey && bucket.has(state.nameKey)) {
       return false;
@@ -342,15 +410,16 @@ function getRemainingDeck() {
 
 function getUniqueParticipants() {
   const map = new Map();
-  const profileByUid = new Map();
+  const profileByUid = buildProfileByUidMap();
+
   for (const p of state.profiles) {
     if (!p.nameKey) continue;
-    if (p.uid) profileByUid.set(p.uid, p);
     const prev = map.get(p.nameKey);
     if (!prev || (p.updatedAtMs || 0) >= (prev.updatedAtMs || 0)) {
       map.set(p.nameKey, { name: p.name, nameKey: p.nameKey, uid: p.uid });
     }
   }
+
   for (const v of state.votes) {
     const live = profileByUid.get(v.uid);
     const nk = live?.nameKey || v.nameKey;
@@ -371,6 +440,12 @@ const swipeCtrl = new SwipeDeckController({
   onTap: (movie) => {
     if (movie) openDetailSheet(movie.id, 'swipe');
   },
+  onIdle: () => {
+    if (state.pendingDeckRender) {
+      state.pendingDeckRender = false;
+      renderDeck();
+    }
+  },
 });
 
 async function commitSwipe(movie, choice) {
@@ -378,6 +453,7 @@ async function commitSwipe(movie, choice) {
 
   state.optimisticVotes.set(movie.id, choice);
   state.undoStack.push(movie.id);
+  state.renderedDeckKey = '';
   renderAll();
   if (choice === 'like') {
     checkForNewMatches(true);
@@ -395,16 +471,21 @@ async function commitSwipe(movie, choice) {
     state.optimisticVotes.delete(movie.id);
     state.undoStack = state.undoStack.filter((id) => id !== movie.id);
     state.knownMatchIds.delete(movie.id);
+    state.renderedDeckKey = '';
     showToast('No se pudo guardar el voto. Revisa tu conexión.');
     renderAll();
   }
 }
 
 async function handleUndo() {
+  if (state.undoBusy || swipeCtrl.isBusy()) return;
   const lastMovieId = state.undoStack.pop();
   if (!lastMovieId) return;
 
+  state.undoBusy = true;
+  state.knownMatchIds.delete(lastMovieId);
   state.optimisticVotes.set(lastMovieId, null);
+  state.renderedDeckKey = '';
   renderAll();
 
   try {
@@ -413,8 +494,11 @@ async function handleUndo() {
   } catch (err) {
     console.error('Error undoing vote:', err);
     state.optimisticVotes.delete(lastMovieId);
+    state.renderedDeckKey = '';
     showToast('No se pudo deshacer el voto.');
     renderAll();
+  } finally {
+    state.undoBusy = false;
   }
 }
 
@@ -456,13 +540,7 @@ function showNextMatchModal() {
     ? `Tú y ${partnerText} quieren ver esta película.`
     : `${partnerText} quieren ver esta película.`;
 
-  if (movie.poster) {
-    els.matchModalPoster.src = movie.poster;
-    els.matchModalPoster.alt = movie.title;
-  } else {
-    els.matchModalPoster.src = './icon.svg';
-    els.matchModalPoster.alt = movie.title;
-  }
+  setPosterImage(els.matchModalPoster, movie.poster, movie.title);
 
   els.matchModalMovie.textContent = movie.title;
   els.matchModalMeta.textContent = [movie.year, formatDuration(movie.duration), movie.genres?.[0]]
@@ -471,7 +549,6 @@ function showNextMatchModal() {
 
   els.matchModal.classList.remove('hidden');
 
-  // Subtle badge pulse
   els.navMatchBadge.classList.remove('pulse');
   void els.navMatchBadge.offsetWidth;
   els.navMatchBadge.classList.add('pulse');
@@ -482,6 +559,7 @@ function closeMatchModal(goToMatches) {
   state.showingMatchModal = false;
   if (goToMatches) {
     state.pendingMatchQueue = [];
+    setMatchesSubtab('unwatched');
     setActiveTab('matches');
   } else if (state.pendingMatchQueue.length > 0) {
     window.setTimeout(showNextMatchModal, 200);
@@ -493,11 +571,14 @@ function renderOnboardingPresence() {
   const participants = getUniqueParticipants();
   const others = participants.filter((p) => p.nameKey !== state.nameKey);
   if (others.length > 0) {
+    const counts = getParticipantVoteCounts();
     const names = others.map((p) => p.name).join(' y ');
-    const count = state.votes.filter((v) => v.nameKey === others[0].nameKey).length;
-    els.onboardingPresenceText.textContent = count > 0
-      ? `${names} ya está en la sala · ${count} ${count === 1 ? 'voto' : 'votos'}`
-      : `${names} ya está en la sala`;
+    const totalOtherVotes = others.reduce((acc, p) => acc + (counts.get(p.nameKey)?.total || 0), 0);
+    const verb = others.length === 1 ? 'ya está en la sala' : 'ya están en la sala';
+
+    els.onboardingPresenceText.textContent = totalOtherVotes > 0
+      ? `${names} ${verb} · ${totalOtherVotes} ${totalOtherVotes === 1 ? 'voto' : 'votos'}`
+      : `${names} ${verb}`;
     els.onboardingPresence.classList.remove('hidden');
   } else {
     els.onboardingPresence.classList.add('hidden');
@@ -540,6 +621,10 @@ function renderHeader() {
 
 function renderGenrePills() {
   const list = state.customMovies.length > 0 ? [...GENRES, 'Agregadas'] : GENRES;
+  if (!list.includes(state.activeGenre)) {
+    state.activeGenre = 'Todas';
+  }
+  const prevScroll = els.genrePills.scrollLeft;
   els.genrePills.innerHTML = list
     .map(
       (genre) => `
@@ -551,6 +636,7 @@ function renderGenrePills() {
     `
     )
     .join('');
+  els.genrePills.scrollLeft = prevScroll;
 }
 
 function createMovieCardEl(movie, isTop, remainingCount) {
@@ -582,7 +668,7 @@ function createMovieCardEl(movie, isTop, remainingCount) {
     : '<span></span>';
 
   const remainingHtml = isTop
-    ? `<span class="remaining-pill">${remainingCount} restantes</span>`
+    ? `<span class="remaining-pill">${remainingCount} ${remainingCount === 1 ? 'restante' : 'restantes'}</span>`
     : '';
 
   card.innerHTML = `
@@ -602,7 +688,6 @@ function createMovieCardEl(movie, isTop, remainingCount) {
     </div>
   `;
 
-  // Graceful fallback if an external poster fails to load
   const img = card.querySelector('.card-poster');
   if (img) {
     img.addEventListener('error', () => {
@@ -625,13 +710,21 @@ function renderDeck() {
     return;
   }
 
+  // Never tear down cards mid-drag or mid-flyOut when a remote Firestore snapshot arrives
+  if (swipeCtrl.isBusy()) {
+    state.pendingDeckRender = true;
+    return;
+  }
+
   els.deckLoading.classList.add('hidden');
 
   const deck = getRemainingDeck();
   const topMovie = deck[0] || null;
   const secondMovie = deck[1] || null;
+  const nextDeckKey = `${topMovie?.id || ''}|${secondMovie?.id || ''}`;
 
   if (!topMovie) {
+    state.renderedDeckKey = '__empty__';
     swipeCtrl.detach();
     els.cardStack.classList.add('hidden');
     els.cardStack.innerHTML = '';
@@ -651,6 +744,19 @@ function renderDeck() {
 
   els.deckEmpty.classList.add('hidden');
   els.cardStack.classList.remove('hidden');
+
+  // If the top two cards are already mounted, keep them untouched (zero flicker!)
+  // and only refresh the remaining pill and action button states.
+  if (state.renderedDeckKey === nextDeckKey && els.cardStack.querySelector('.movie-card.is-top')) {
+    const pill = els.cardStack.querySelector('.movie-card.is-top .remaining-pill');
+    if (pill) {
+      pill.textContent = `${deck.length} ${deck.length === 1 ? 'restante' : 'restantes'}`;
+    }
+    setActionButtonsEnabled(true);
+    return;
+  }
+
+  state.renderedDeckKey = nextDeckKey;
   els.cardStack.innerHTML = '';
 
   let backCardEl = null;
@@ -665,7 +771,6 @@ function renderDeck() {
   swipeCtrl.attach(topCardEl, backCardEl, topMovie);
   setActionButtonsEnabled(true);
 
-  // Preload the 3rd poster quietly for zero flicker on next swipe
   if (deck[2]?.poster) {
     const preload = new Image();
     preload.referrerPolicy = 'no-referrer';
@@ -680,6 +785,15 @@ function setActionButtonsEnabled(hasCard) {
   els.btnUndo.disabled = state.undoStack.length === 0;
 }
 
+function setMatchesSubtab(subtab) {
+  state.matchesSubtab = subtab;
+  els.subtabs.forEach((t) => {
+    const active = t.dataset.subtab === subtab;
+    t.classList.toggle('is-active', active);
+    t.setAttribute('aria-selected', String(active));
+  });
+}
+
 function renderMatches() {
   const { matches, myLikes } = getMatchesAndLikes();
   const unwatched = matches.filter((m) => !m.watched);
@@ -689,7 +803,6 @@ function renderMatches() {
   els.countWatched.textContent = String(watched.length);
   els.countMyLikes.textContent = String(myLikes.length);
 
-  // Nav badge shows unwatched matches count (or total if all watched? unwatched is most actionable!)
   const badgeCount = matches.length;
   els.navMatchBadge.textContent = String(badgeCount);
   els.navMatchBadge.classList.toggle('hidden', badgeCount === 0);
@@ -764,6 +877,16 @@ function renderMatches() {
       `;
     })
     .join('');
+
+  // Attach fallback onerror to lazy thumbnails so broken custom URLs degrade gracefully
+  els.matchesList.querySelectorAll('.match-thumb').forEach((img) => {
+    img.addEventListener('error', () => {
+      const fb = document.createElement('div');
+      fb.className = 'match-thumb-fallback';
+      fb.innerHTML = '<i class="ph ph-film-strip" aria-hidden="true"></i>';
+      img.replaceWith(fb);
+    });
+  });
 }
 
 function renderProfileParticipants() {
@@ -773,10 +896,11 @@ function renderProfileParticipants() {
     return;
   }
 
+  const counts = getParticipantVoteCounts();
+
   els.roomParticipantsList.innerHTML = participants
     .map((p) => {
-      const pVotes = state.votes.filter((v) => v.nameKey === p.nameKey);
-      const likes = pVotes.filter((v) => v.choice === 'like').length;
+      const stats = counts.get(p.nameKey) || { total: 0, likes: 0 };
       const isMe = p.nameKey === state.nameKey;
       return `
         <div class="participant-row">
@@ -786,7 +910,10 @@ function renderProfileParticipants() {
               <div class="participant-name">${escapeHtml(p.name)} ${isMe ? '<span class="participant-you">(tú)</span>' : ''}</div>
             </div>
           </div>
-          <span class="participant-stats">${pVotes.length} votos · ${likes} ❤️</span>
+          <span class="participant-stats">
+            <span>${stats.total} ${stats.total === 1 ? 'voto' : 'votos'} · ${stats.likes}</span>
+            <i class="ph-fill ph-heart heart-inline" aria-hidden="true"></i>
+          </span>
         </div>
       `;
     })
@@ -828,9 +955,9 @@ function openDetailSheet(movieId, source) {
 
   state.detailMovieId = movieId;
   state.detailSource = source;
+  state.pendingDeleteCustomId = null;
 
-  els.detailPoster.src = movie.poster || './icon.svg';
-  els.detailPoster.alt = movie.title;
+  setPosterImage(els.detailPoster, movie.poster, movie.title);
   els.detailTitle.textContent = movie.title;
 
   if (movie.originalTitle && movie.originalTitle.toLowerCase() !== movie.title.toLowerCase()) {
@@ -859,7 +986,12 @@ function openDetailSheet(movieId, source) {
     els.detailDirectorWrap.classList.add('hidden');
   }
 
-  // Show who liked it ONLY when viewing from Matches/Likes (avoid spoiling partner's secret like before you swipe!)
+  // Allow creator to delete their own custom movie cleanly
+  const canDeleteCustom = Boolean(movie.isCustom && state.uid && movie.addedByUid === state.uid);
+  els.detailDeleteWrap.classList.toggle('hidden', !canDeleteCustom);
+  els.btnDeleteCustomMovie.textContent = 'Eliminar esta película de la sala';
+
+  // Show who liked it ONLY when viewing from Matches/Likes or after voting (never spoil before swiping!)
   const voteBucket = computeVoteIndex().get(movieId);
   const likers = voteBucket ? Array.from(voteBucket.values()).filter((v) => v.choice === 'like') : [];
   const iVoted = Boolean(voteBucket && state.nameKey && voteBucket.has(state.nameKey));
@@ -874,7 +1006,6 @@ function openDetailSheet(movieId, source) {
     els.detailLikesBanner.classList.add('hidden');
   }
 
-  // Footer actions
   if (source === 'swipe') {
     els.detailFooter.innerHTML = `
       <button type="button" class="btn btn-secondary" data-detail-action="pass">No me gusta</button>
@@ -899,6 +1030,31 @@ function openDetailSheet(movieId, source) {
 function closeDetailSheet() {
   els.detailSheet.classList.add('hidden');
   state.detailMovieId = null;
+  state.pendingDeleteCustomId = null;
+}
+
+function closeTopmostOverlay() {
+  if (!els.matchModal.classList.contains('hidden')) {
+    closeMatchModal(false);
+    return true;
+  }
+  if (!els.rouletteModal.classList.contains('hidden')) {
+    if (!state.rouletteBusy) els.rouletteModal.classList.add('hidden');
+    return true;
+  }
+  if (!els.detailSheet.classList.contains('hidden')) {
+    closeDetailSheet();
+    return true;
+  }
+  if (!els.addMovieSheet.classList.contains('hidden')) {
+    els.addMovieSheet.classList.add('hidden');
+    return true;
+  }
+  if (!els.profileSheet.classList.contains('hidden')) {
+    els.profileSheet.classList.add('hidden');
+    return true;
+  }
+  return false;
 }
 
 // ==================== RANDOM MATCH ROULETTE ====================
@@ -913,8 +1069,7 @@ function startRoulette() {
   els.roulettePosterFrame.classList.add('is-spinning');
 
   const showCandidate = (item) => {
-    els.roulettePoster.src = item.movie.poster || './icon.svg';
-    els.roulettePoster.alt = item.movie.title;
+    setPosterImage(els.roulettePoster, item.movie.poster, item.movie.title);
     els.rouletteMovieTitle.textContent = item.movie.title;
     els.rouletteMovieMeta.textContent = [item.movie.year, formatDuration(item.movie.duration), item.movie.genres?.[0]]
       .filter(Boolean)
@@ -942,6 +1097,57 @@ function startRoulette() {
   tick();
 }
 
+// ==================== ROOM SUBSCRIPTION ====================
+function startRoomSubscription() {
+  if (state.subscribed) return;
+  state.subscribed = true;
+
+  let firstVotesSnapshot = true;
+
+  subscribeRoomData({
+    onProfiles: (profiles) => {
+      state.syncOnline = true;
+      state.profiles = profiles;
+      renderAll();
+    },
+    onVotes: (votes) => {
+      state.syncOnline = true;
+      state.votes = votes;
+
+      for (const [movieId, optChoice] of state.optimisticVotes.entries()) {
+        const serverMine = votes.find((v) => v.uid === state.uid && v.movieId === movieId);
+        if ((optChoice === null && !serverMine) || (optChoice !== null && serverMine?.choice === optChoice)) {
+          state.optimisticVotes.delete(movieId);
+        }
+      }
+
+      if (firstVotesSnapshot) {
+        firstVotesSnapshot = false;
+        state.initialVotesLoaded = true;
+        const { matches } = getMatchesAndLikes();
+        matches.forEach((m) => state.knownMatchIds.add(m.movie.id));
+        renderAll();
+      } else {
+        renderAll();
+        checkForNewMatches(true);
+      }
+    },
+    onWatched: (watchedMap) => {
+      state.watchedMap = watchedMap;
+      renderAll();
+    },
+    onCustomMovies: (customMovies) => {
+      state.customMovies = customMovies;
+      renderAll();
+    },
+    onError: () => {
+      state.syncOnline = false;
+      showToast('Conexión interrumpida. Reintentando…');
+      renderHeader();
+    },
+  });
+}
+
 // ==================== BOOT & EVENTS ====================
 function enterAppUI() {
   els.onboardingScreen.classList.add('hidden');
@@ -950,6 +1156,24 @@ function enterAppUI() {
 }
 
 function bindEvents() {
+  const openProfileSheet = (focusReset = false) => {
+    els.profileNameInput.value = state.userName;
+    els.profileNameError.classList.add('hidden');
+    els.resetConfirmBox.classList.toggle('hidden', !focusReset);
+    els.btnAskReset.classList.toggle('hidden', focusReset);
+    renderProfileParticipants();
+    els.profileSheet.classList.remove('hidden');
+  };
+
+  const openAddMovieSheet = () => {
+    els.addMovieError.classList.add('hidden');
+    if (!els.addYear.value) {
+      els.addYear.value = String(new Date().getFullYear());
+    }
+    els.addMovieSheet.classList.remove('hidden');
+    document.getElementById('add-title').focus();
+  };
+
   // Onboarding submit
   els.onboardingForm.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -966,17 +1190,17 @@ function bindEvents() {
     els.btnEnterLabel.textContent = 'Entrando…';
 
     try {
-      if (!state.authReady) {
-        const user = await ensureAuth();
-        state.uid = user.uid;
-        state.authReady = true;
-      }
+      const user = await ensureAuth();
+      state.uid = user.uid;
+      state.authReady = true;
+      state.syncOnline = true;
+      startRoomSubscription();
+
       await saveUserProfile(raw);
       state.userName = raw;
       state.nameKey = key;
       localStorage.setItem(STORAGE_NAME_KEY, raw);
 
-      // Snapshot existing matches quietly when entering so we only celebrate NEW matches live
       const { matches } = getMatchesAndLikes();
       matches.forEach((m) => state.knownMatchIds.add(m.movie.id));
 
@@ -1002,6 +1226,7 @@ function bindEvents() {
     const btn = e.target.closest('[data-genre]');
     if (!btn) return;
     state.activeGenre = btn.dataset.genre;
+    state.renderedDeckKey = '';
     renderHeader();
     renderGenrePills();
     renderDeck();
@@ -1010,6 +1235,7 @@ function bindEvents() {
   const resetGenreFilter = () => {
     state.activeGenre = 'Todas';
     state.filterDrawerOpen = false;
+    state.renderedDeckKey = '';
     renderHeader();
     renderGenrePills();
     renderDeck();
@@ -1018,13 +1244,8 @@ function bindEvents() {
   els.btnClearFilter.addEventListener('click', resetGenreFilter);
   els.btnEmptyClearFilter.addEventListener('click', resetGenreFilter);
   els.btnEmptyGoMatches.addEventListener('click', () => setActiveTab('matches'));
-  els.btnEmptyAddMovie.addEventListener('click', () => {
-    els.addMovieError.classList.add('hidden');
-    els.addMovieSheet.classList.remove('hidden');
-  });
-  els.btnEmptyReset.addEventListener('click', () => {
-    openProfileSheet(true);
-  });
+  els.btnEmptyAddMovie.addEventListener('click', openAddMovieSheet);
+  els.btnEmptyReset.addEventListener('click', () => openProfileSheet(true));
 
   // Swipe action buttons
   els.btnPass.addEventListener('click', () => swipeCtrl.triggerSwipe('pass'));
@@ -1035,8 +1256,15 @@ function bindEvents() {
     if (deck[0]) openDetailSheet(deck[0].id, 'swipe');
   });
 
-  // Keyboard shortcuts for desktop testing
+  // Keyboard shortcuts (Escape closes overlays; arrows/space/Z control swipe deck)
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (closeTopmostOverlay()) {
+        e.preventDefault();
+      }
+      return;
+    }
+
     if (!state.userName || state.activeTab !== 'swipe') return;
     const anyOverlayOpen =
       !els.matchModal.classList.contains('hidden') ||
@@ -1064,16 +1292,13 @@ function bindEvents() {
   els.navSwipe.addEventListener('click', () => setActiveTab('swipe'));
   els.navMatches.addEventListener('click', () => setActiveTab('matches'));
   els.btnMatchesGoSwipe.addEventListener('click', () => setActiveTab('swipe'));
+  els.btnMatchesShare.addEventListener('click', shareRoomLink);
+  els.btnShareLink.addEventListener('click', shareRoomLink);
 
   // Matches subtabs
   els.subtabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      state.matchesSubtab = tab.dataset.subtab;
-      els.subtabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
+      setMatchesSubtab(tab.dataset.subtab);
       renderMatches();
     });
   });
@@ -1104,6 +1329,9 @@ function bindEvents() {
   // Match celebration modal
   els.btnMatchViewList.addEventListener('click', () => closeMatchModal(true));
   els.btnMatchContinue.addEventListener('click', () => closeMatchModal(false));
+  els.matchModal.addEventListener('click', (e) => {
+    if (e.target === els.matchModal) closeMatchModal(false);
+  });
 
   // Roulette
   els.btnRoulette.addEventListener('click', startRoulette);
@@ -1120,6 +1348,29 @@ function bindEvents() {
   els.detailSheet.addEventListener('click', (e) => {
     if (e.target === els.detailSheet) closeDetailSheet();
   });
+
+  els.btnDeleteCustomMovie.addEventListener('click', async () => {
+    const movieId = state.detailMovieId;
+    if (!movieId) return;
+    if (state.pendingDeleteCustomId !== movieId) {
+      state.pendingDeleteCustomId = movieId;
+      els.btnDeleteCustomMovie.textContent = 'Toca de nuevo para confirmar eliminación';
+      return;
+    }
+    els.btnDeleteCustomMovie.disabled = true;
+    try {
+      await deleteCustomMovie(movieId);
+      state.renderedDeckKey = '';
+      closeDetailSheet();
+      showToast('Película eliminada de la sala');
+    } catch (err) {
+      console.error('Delete custom movie failed:', err);
+      showToast('No se pudo eliminar la película.');
+    } finally {
+      els.btnDeleteCustomMovie.disabled = false;
+    }
+  });
+
   els.detailFooter.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-detail-action]');
     if (!btn || !state.detailMovieId) return;
@@ -1145,11 +1396,7 @@ function bindEvents() {
   });
 
   // Add movie bottom sheet
-  els.btnOpenAdd.addEventListener('click', () => {
-    els.addMovieError.classList.add('hidden');
-    els.addMovieSheet.classList.remove('hidden');
-    document.getElementById('add-title').focus();
-  });
+  els.btnOpenAdd.addEventListener('click', openAddMovieSheet);
   els.btnCloseAdd.addEventListener('click', () => els.addMovieSheet.classList.add('hidden'));
   els.addMovieSheet.addEventListener('click', (e) => {
     if (e.target === els.addMovieSheet) els.addMovieSheet.classList.add('hidden');
@@ -1163,6 +1410,7 @@ function bindEvents() {
     const title = String(formData.get('title') || '').trim();
     const genre = String(formData.get('genre') || 'Drama');
     const year = formData.get('year');
+    const duration = formData.get('duration');
     const synopsis = String(formData.get('synopsis') || '').trim();
     const poster = String(formData.get('poster') || '').trim();
 
@@ -1177,13 +1425,14 @@ function bindEvents() {
 
     try {
       await createCustomMovie(
-        { title, genres: [genre], year, duration: 110, rating: 0, director: '', synopsis, poster },
+        { title, genres: [genre], year, duration, rating: 0, director: '', synopsis, poster },
         state.userName
       );
       els.addMovieForm.reset();
-      document.getElementById('add-year').value = String(new Date().getFullYear());
+      els.addYear.value = String(new Date().getFullYear());
       els.addMovieSheet.classList.add('hidden');
       state.activeGenre = 'Todas';
+      state.renderedDeckKey = '';
       setActiveTab('swipe');
       showToast(`"${title}" agregada al mazo`);
     } catch (err) {
@@ -1197,15 +1446,6 @@ function bindEvents() {
   });
 
   // Profile sheet
-  const openProfileSheet = (focusReset = false) => {
-    els.profileNameInput.value = state.userName;
-    els.profileNameError.classList.add('hidden');
-    els.resetConfirmBox.classList.toggle('hidden', !focusReset);
-    els.btnAskReset.classList.toggle('hidden', focusReset);
-    renderProfileParticipants();
-    els.profileSheet.classList.remove('hidden');
-  };
-
   els.btnProfile.addEventListener('click', () => openProfileSheet(false));
   els.btnCloseProfile.addEventListener('click', () => els.profileSheet.classList.add('hidden'));
   els.profileSheet.addEventListener('click', (e) => {
@@ -1227,6 +1467,14 @@ function bindEvents() {
       state.userName = raw;
       state.nameKey = key;
       localStorage.setItem(STORAGE_NAME_KEY, raw);
+      const existingProfile = state.profiles.find((p) => p.uid === state.uid);
+      if (existingProfile) {
+        existingProfile.name = raw;
+        existingProfile.nameKey = key;
+        existingProfile.updatedAtMs = Date.now();
+      } else if (state.uid) {
+        state.profiles.push({ id: state.uid, uid: state.uid, name: raw, nameKey: key, updatedAtMs: Date.now() });
+      }
       renderAll();
       showToast(`Nombre actualizado a ${raw}`);
     } catch (err) {
@@ -1250,8 +1498,11 @@ function bindEvents() {
     els.btnConfirmReset.disabled = true;
     try {
       await clearMyVotes();
+      state.votes = state.votes.filter((v) => v.uid !== state.uid);
       state.undoStack = [];
       state.optimisticVotes.clear();
+      state.knownMatchIds.clear();
+      state.renderedDeckKey = '';
       els.resetConfirmBox.classList.add('hidden');
       els.btnAskReset.classList.remove('hidden');
       els.profileSheet.classList.add('hidden');
@@ -1276,6 +1527,7 @@ async function loadCatalog() {
 }
 
 async function init() {
+  els.addYear.value = String(new Date().getFullYear());
   bindEvents();
 
   if (state.userName) {
@@ -1303,48 +1555,7 @@ async function init() {
       saveUserProfile(state.userName).catch((err) => console.error('Profile refresh failed:', err));
     }
 
-    let firstVotesSnapshot = true;
-
-    subscribeRoomData({
-      onProfiles: (profiles) => {
-        state.profiles = profiles;
-        renderAll();
-      },
-      onVotes: (votes) => {
-        state.votes = votes;
-        // Clear optimistic overrides that are now confirmed in server state
-        for (const [movieId, optChoice] of state.optimisticVotes.entries()) {
-          const serverMine = votes.find((v) => v.uid === state.uid && v.movieId === movieId);
-          if ((optChoice === null && !serverMine) || (optChoice !== null && serverMine?.choice === optChoice)) {
-            state.optimisticVotes.delete(movieId);
-          }
-        }
-
-        if (firstVotesSnapshot) {
-          firstVotesSnapshot = false;
-          state.initialVotesLoaded = true;
-          const { matches } = getMatchesAndLikes();
-          matches.forEach((m) => state.knownMatchIds.add(m.movie.id));
-          renderAll();
-        } else {
-          renderAll();
-          checkForNewMatches(true);
-        }
-      },
-      onWatched: (watchedMap) => {
-        state.watchedMap = watchedMap;
-        renderAll();
-      },
-      onCustomMovies: (customMovies) => {
-        state.customMovies = customMovies;
-        renderAll();
-      },
-      onError: () => {
-        state.syncOnline = false;
-        showToast('Conexión interrumpida. Reintentando…');
-        renderHeader();
-      },
-    });
+    startRoomSubscription();
   } catch (err) {
     console.error('Firebase init failed:', err);
     state.syncOnline = false;

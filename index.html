@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0B0B0D" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -22,7 +22,7 @@
     <section id="onboarding-screen" class="screen onboarding-screen" aria-label="Bienvenida">
       <div class="onboarding-inner">
         <div class="brand-mark-wrap">
-          <img src="./icon.svg" alt="" class="brand-icon" width="64" height="64" />
+          <img src="./icon.svg" alt="" class="brand-icon" width="60" height="60" />
         </div>
 
         <div class="onboarding-copy">
@@ -174,7 +174,13 @@
             </div>
             <h3 id="matches-empty-title" class="empty-title">Aún no hay matches</h3>
             <p id="matches-empty-body" class="empty-body">Cuando ambos le den Me gusta a la misma película, aparecerá aquí al instante.</p>
-            <button id="btn-matches-go-swipe" type="button" class="btn btn-primary">Seguir votando</button>
+            <div class="empty-actions">
+              <button id="btn-matches-go-swipe" type="button" class="btn btn-primary btn-block">Seguir votando</button>
+              <button id="btn-matches-share" type="button" class="btn btn-secondary btn-block">
+                <i class="ph ph-share-network" aria-hidden="true"></i>
+                <span>Compartir enlace</span>
+              </button>
+            </div>
           </div>
         </section>
       </main>
@@ -206,7 +212,7 @@
         <p id="match-modal-sub" class="match-sub"></p>
 
         <div class="match-poster-frame">
-          <img id="match-modal-poster" src="" alt="" referrerpolicy="no-referrer" />
+          <img id="match-modal-poster" src="./icon.svg" alt="" referrerpolicy="no-referrer" />
         </div>
 
         <h3 id="match-modal-movie" class="match-movie-title"></h3>
@@ -229,7 +235,7 @@
         <h2 id="roulette-title" class="match-headline">Hoy toca ver…</h2>
 
         <div id="roulette-poster-frame" class="match-poster-frame">
-          <img id="roulette-poster" src="" alt="" referrerpolicy="no-referrer" />
+          <img id="roulette-poster" src="./icon.svg" alt="" referrerpolicy="no-referrer" />
         </div>
 
         <h3 id="roulette-movie-title" class="match-movie-title"></h3>
@@ -252,7 +258,7 @@
 
         <div class="detail-scroll">
           <div class="detail-hero">
-            <img id="detail-poster" class="detail-poster" src="" alt="" referrerpolicy="no-referrer" />
+            <img id="detail-poster" class="detail-poster" src="./icon.svg" alt="" referrerpolicy="no-referrer" />
             <div class="detail-hero-info">
               <h2 id="detail-title" class="detail-title"></h2>
               <p id="detail-original" class="detail-original"></p>
@@ -271,6 +277,12 @@
           <div id="detail-director-wrap" class="detail-section">
             <h3 class="detail-label">Dirección</h3>
             <p id="detail-director" class="detail-text"></p>
+          </div>
+
+          <div id="detail-delete-wrap" class="detail-delete-wrap hidden">
+            <button id="btn-delete-custom-movie" type="button" class="text-btn text-btn-danger">
+              Eliminar esta película de la sala
+            </button>
           </div>
         </div>
 
@@ -295,23 +307,28 @@
             <input id="add-title" name="title" type="text" class="text-input" placeholder="Ej. Shrek 2" maxlength="120" required />
           </div>
 
+          <div class="field-group">
+            <label for="add-genre" class="field-label">Género</label>
+            <select id="add-genre" name="genre" class="text-input select-input">
+              <option value="Comedia">Comedia</option>
+              <option value="Acción">Acción</option>
+              <option value="Romance">Romance</option>
+              <option value="Ciencia Ficción">Ciencia Ficción</option>
+              <option value="Terror">Terror</option>
+              <option value="Suspenso">Suspenso</option>
+              <option value="Drama">Drama</option>
+              <option value="Animación">Animación</option>
+            </select>
+          </div>
+
           <div class="form-row-2">
             <div class="field-group">
-              <label for="add-genre" class="field-label">Género</label>
-              <select id="add-genre" name="genre" class="text-input">
-                <option value="Comedia">Comedia</option>
-                <option value="Acción">Acción</option>
-                <option value="Romance">Romance</option>
-                <option value="Ciencia Ficción">Ciencia Ficción</option>
-                <option value="Terror">Terror</option>
-                <option value="Suspenso">Suspenso</option>
-                <option value="Drama">Drama</option>
-                <option value="Animación">Animación</option>
-              </select>
+              <label for="add-year" class="field-label">Año</label>
+              <input id="add-year" name="year" type="number" class="text-input" min="1900" max="2035" />
             </div>
             <div class="field-group">
-              <label for="add-year" class="field-label">Año</label>
-              <input id="add-year" name="year" type="number" class="text-input" min="1900" max="2035" value="2024" />
+              <label for="add-duration" class="field-label">Duración (min)</label>
+              <input id="add-duration" name="duration" type="number" class="text-input" min="1" max="600" placeholder="105" />
             </div>
           </div>
 
@@ -360,6 +377,10 @@
           <div class="room-block">
             <h3 class="detail-label">Personas en la sala</h3>
             <div id="room-participants-list" class="participants-list"></div>
+            <button id="btn-share-link" type="button" class="btn btn-secondary btn-block">
+              <i class="ph ph-share-network" aria-hidden="true"></i>
+              <span>Compartir enlace de la sala</span>
+            </button>
           </div>
 
           <div class="room-block">

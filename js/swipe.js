@@ -1,17 +1,25 @@
 /**
  * Tactile 60fps pointer-based swipe controller for the top movie card.
  * Handles touch drag, mouse drag, quick flicks, back-card depth reveal,
- * stamp opacity feedback, tap-to-inspect, and programmatic button swipes.
+ * stamp opacity feedback, tap-to-inspect, safe timer cancellation, and
+ * gesture-busy reporting so remote real-time snapshots never interrupt a drag.
  */
 export class SwipeDeckController {
-  constructor({ onSwipe, onTap }) {
+  constructor({ onSwipe, onTap, onIdle }) {
     this.onSwipe = onSwipe;
     this.onTap = onTap;
+    this.onIdle = onIdle;
     this.activeCard = null;
     this.backCard = null;
     this.activeMovie = null;
+    this.isDragging = false;
     this.isAnimatingOut = false;
+    this.flyOutTimer = null;
     this.cleanupFns = [];
+  }
+
+  isBusy() {
+    return this.isDragging || this.isAnimatingOut;
   }
 
   attach(topCard, backCard, movie) {
@@ -19,6 +27,7 @@ export class SwipeDeckController {
     this.activeCard = topCard;
     this.backCard = backCard || null;
     this.activeMovie = movie;
+    this.isDragging = false;
     this.isAnimatingOut = false;
 
     if (!topCard) return;
@@ -67,7 +76,7 @@ export class SwipeDeckController {
     };
 
     const onPointerDown = (e) => {
-      if (this.isAnimatingOut) return;
+      if (this.isAnimatingOut || pointerId !== null) return;
       if (e.button !== undefined && e.button !== 0) return;
       if (e.target.closest('button')) return;
 
@@ -78,6 +87,7 @@ export class SwipeDeckController {
       currentY = 0;
       startTime = performance.now();
       moved = false;
+      this.isDragging = true;
 
       topCard.setPointerCapture?.(pointerId);
       topCard.style.transition = 'none';
@@ -105,15 +115,18 @@ export class SwipeDeckController {
       topCard.releasePointerCapture?.(pointerId);
       topCard.classList.remove('is-dragging');
       pointerId = null;
+      this.isDragging = false;
 
       if (cancelled) {
         this._snapBack(topCard, likeStamp, nopeStamp, resetBackCard);
+        this.onIdle?.();
         return;
       }
 
       if (!moved && elapsed < 360) {
         this._snapBack(topCard, likeStamp, nopeStamp, resetBackCard);
         this.onTap?.(this.activeMovie);
+        this.onIdle?.();
         return;
       }
 
@@ -126,6 +139,7 @@ export class SwipeDeckController {
         this._flyOut('pass', currentY);
       } else {
         this._snapBack(topCard, likeStamp, nopeStamp, resetBackCard);
+        this.onIdle?.();
       }
     };
 
@@ -146,7 +160,7 @@ export class SwipeDeckController {
   }
 
   triggerSwipe(choice) {
-    if (!this.activeCard || !this.activeMovie || this.isAnimatingOut) return false;
+    if (!this.activeCard || !this.activeMovie || this.isAnimatingOut || this.isDragging) return false;
     const likeStamp = this.activeCard.querySelector('.stamp-like');
     const nopeStamp = this.activeCard.querySelector('.stamp-nope');
     if (choice === 'like' && likeStamp) likeStamp.style.opacity = '1';
@@ -176,22 +190,30 @@ export class SwipeDeckController {
     const exitX = dir * Math.max(window.innerWidth * 1.15, 480);
     const exitRotate = dir * 20;
 
-    card.style.transition = 'transform 0.3s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.28s ease';
+    card.style.transition = 'transform 0.28s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.26s ease';
     card.style.transform = `translate3d(${exitX}px, ${currentY * 0.4 + 24}px, 0) rotate(${exitRotate}deg)`;
     card.style.opacity = '0';
 
     if (this.backCard) {
-      this.backCard.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease';
+      this.backCard.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease';
       this.backCard.style.transform = 'translate3d(0, 0, 0) scale(1)';
       this.backCard.style.opacity = '1';
     }
 
-    window.setTimeout(() => {
+    window.clearTimeout(this.flyOutTimer);
+    this.flyOutTimer = window.setTimeout(() => {
+      this.flyOutTimer = null;
+      this.isAnimatingOut = false;
       this.onSwipe?.(movie, choice);
-    }, 255);
+      this.onIdle?.();
+    }, 245);
   }
 
   detach() {
+    window.clearTimeout(this.flyOutTimer);
+    this.flyOutTimer = null;
+    this.isDragging = false;
+    this.isAnimatingOut = false;
     this.cleanupFns.forEach((fn) => fn());
     this.cleanupFns = [];
     this.activeCard = null;

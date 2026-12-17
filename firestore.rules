@@ -17,26 +17,27 @@ rules_version = '2';
 // Document ID: {uid} (must equal request.auth.uid)
 // Fields:
 //   - uid: string (required, immutable, must equal doc ID & request.auth.uid)
-//   - name: string (required, 1..30 chars) - display nickname
-//   - nameKey: string (required, 1..30 chars) - normalized nickname key
+//   - name: string (required, 1..30 chars, non-whitespace) - display nickname
+//   - nameKey: string (required, 1..30 chars, non-whitespace) - normalized nickname key
 //   - updatedAt: timestamp (required, must equal request.time / serverTimestamp())
 //
 // Collection: votes
 // Document ID: {voteId} (must equal "${request.auth.uid}__${movieId}")
 // Fields:
 //   - uid: string (required, immutable, must equal request.auth.uid)
-//   - userName: string (required, 1..30 chars) - denormalized voter display name
-//   - nameKey: string (required, 1..30 chars) - denormalized normalized name key
+//   - userName: string (required, 1..30 chars, non-whitespace) - denormalized voter display name
+//   - nameKey: string (required, 1..30 chars, non-whitespace) - denormalized normalized name key
 //   - movieId: string (required, immutable, 1..80 chars, matches ^[a-z0-9-]+$)
 //   - choice: string (required, enum: 'like' | 'pass')
 //   - updatedAt: timestamp (required, must equal request.time / serverTimestamp())
 //
 // Collection: watched
 // Document ID: {movieId} (1..80 chars, matches ^[a-z0-9-]+$)
+// Deletion: Disallowed (clients only toggle `watched` via create/update)
 // Fields:
 //   - movieId: string (required, immutable, must equal doc ID)
 //   - watched: bool (required) - whether the matched movie has been watched
-//   - markedBy: string (required, 1..30 chars) - display name of updater
+//   - markedBy: string (required, 1..30 chars, non-whitespace) - display name of updater
 //   - markedByUid: string (required, must equal request.auth.uid)
 //   - updatedAt: timestamp (required, must equal request.time / serverTimestamp())
 //
@@ -44,15 +45,15 @@ rules_version = '2';
 // Document ID: {movieId} (8..80 chars, matches ^custom-[a-z0-9-]+$)
 // Fields:
 //   - id: string (required, immutable, must equal doc ID)
-//   - title: string (required, 1..120 chars)
+//   - title: string (required, 1..120 chars, non-whitespace)
 //   - year: int (required, 1900..2035)
 //   - duration: int (required, 1..600 minutes)
 //   - rating: int | float (required, 0..10)
-//   - genres: list<string> (required, 1..3 items, each item 1..40 chars)
+//   - genres: list<string> (required, 1..3 items, each item 1..40 chars, non-whitespace)
 //   - director: string (required, 0..100 chars)
 //   - synopsis: string (required, 0..500 chars)
-//   - poster: string (required, 0..500 chars, '' or matches ^https://.*$)
-//   - addedBy: string (required, 1..30 chars) - display name of creator
+//   - poster: string (required, 0..500 chars, '' or matches ^https://[^\s]+\.[^\s]+$)
+//   - addedBy: string (required, 1..30 chars, non-whitespace) - display name of creator
 //   - addedByUid: string (required, immutable, must equal request.auth.uid)
 //   - createdAt: timestamp (required, immutable, must equal request.time on create)
 //
@@ -112,9 +113,12 @@ service cloud.firestore {
       return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
     }
 
-    // Validate a string value is within [minLen, maxLen]
+    // Validate a string value is within [minLen, maxLen] and rejects whitespace-only when minLen >= 1
     function isValidString(val, minLen, maxLen) {
-      return val is string && val.size() >= minLen && val.size() <= maxLen;
+      return val is string &&
+             val.size() >= minLen &&
+             val.size() <= maxLen &&
+             (minLen == 0 || val.trim().size() >= minLen);
     }
 
     // Validate catalog or custom movie ID format (lowercase alphanumeric + hyphens)
@@ -133,16 +137,16 @@ service cloud.firestore {
              id.matches('^custom-[a-z0-9-]+$');
     }
 
-    // Validate optional poster URL (empty string or HTTPS URL, max 500 chars)
+    // Validate optional poster URL (empty string or HTTPS URL with host/domain and no whitespace, max 500 chars)
     function isValidPosterUrl(url) {
       return url is string &&
              url.size() <= 500 &&
-             (url == '' || url.matches('^https://.*$'));
+             (url == '' || url.matches('^https://[^\\s]+\\.[^\\s]+$'));
     }
 
-    // Validate a single genre string element (prevents list type juggling & DoS)
+    // Validate a single genre string element (prevents list type juggling, whitespace-only, & DoS)
     function isValidGenreItem(item) {
-      return item is string && item.size() >= 1 && item.size() <= 40;
+      return isValidString(item, 1, 40);
     }
 
     // Deep array validation for customMovies.genres (1..3 valid genre strings)
@@ -264,8 +268,7 @@ service cloud.firestore {
       allow update: if isAuthenticated() &&
                        areImmutableFieldsUnchanged(['movieId']) &&
                        isValidWatched(request.resource.data, movieId);
-      allow delete: if isAuthenticated() &&
-                       resource.data.markedByUid == request.auth.uid;
+      allow delete: if false;
     }
 
     // User-added custom movies (creator-only updates & deletes)

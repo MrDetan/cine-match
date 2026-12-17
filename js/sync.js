@@ -23,6 +23,8 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+let pendingAuthPromise = null;
+
 export function normalizeNameKey(rawName) {
   return String(rawName || '')
     .trim()
@@ -47,8 +49,18 @@ export function slugifyMovieId(title) {
   return `custom-${base || 'peli'}-${rand}`.slice(0, 80);
 }
 
+/**
+ * Memoized anonymous sign-in so concurrent callers never trigger duplicate signInAnonymously requests.
+ */
 export function ensureAuth() {
-  return new Promise((resolve, reject) => {
+  if (auth.currentUser) {
+    return Promise.resolve(auth.currentUser);
+  }
+  if (pendingAuthPromise) {
+    return pendingAuthPromise;
+  }
+
+  pendingAuthPromise = new Promise((resolve, reject) => {
     const unsub = onAuthStateChanged(
       auth,
       async (user) => {
@@ -63,15 +75,19 @@ export function ensureAuth() {
           resolve(cred.user);
         } catch (err) {
           unsub();
+          pendingAuthPromise = null;
           reject(err);
         }
       },
       (err) => {
         unsub();
+        pendingAuthPromise = null;
         reject(err);
       }
     );
   });
+
+  return pendingAuthPromise;
 }
 
 export function getCurrentUid() {
@@ -152,10 +168,10 @@ export async function createCustomMovie(input, userName) {
   const year = Number.isFinite(parsedYear) ? Math.min(2035, Math.max(1900, parsedYear)) : new Date().getFullYear();
 
   const parsedDuration = Number.parseInt(input.duration, 10);
-  const duration = Number.isFinite(parsedDuration) ? Math.min(600, Math.max(1, parsedDuration)) : 110;
+  const duration = Number.isFinite(parsedDuration) ? Math.min(600, Math.max(1, parsedDuration)) : 105;
 
   const parsedRating = Number.parseFloat(input.rating);
-  const rating = Number.isFinite(parsedRating) ? Math.min(10, Math.max(0, Math.round(parsedRating * 10) / 10)) : 7.5;
+  const rating = Number.isFinite(parsedRating) ? Math.min(10, Math.max(0, Math.round(parsedRating * 10) / 10)) : 0;
 
   const genres = Array.isArray(input.genres) && input.genres.length > 0
     ? input.genres.map((g) => String(g).trim()).filter(Boolean).slice(0, 3)
@@ -164,9 +180,9 @@ export async function createCustomMovie(input, userName) {
   const director = String(input.director || '').trim().slice(0, 100);
   const synopsis = String(input.synopsis || '').trim().slice(0, 500);
 
-  let poster = String(input.poster || '').trim().slice(0, 500);
-  if (poster && !/^https:\/\/.+/i.test(poster)) {
-    throw new Error('La URL del póster debe empezar con https://');
+  const poster = String(input.poster || '').trim().slice(0, 500);
+  if (poster && !/^https:\/\/[^\s]+\.[^\s]+$/i.test(poster)) {
+    throw new Error('Ingresa una URL válida que empiece con https://');
   }
 
   const payload = {
@@ -186,6 +202,12 @@ export async function createCustomMovie(input, userName) {
 
   await setDoc(doc(db, 'customMovies', id), payload);
   return payload;
+}
+
+export async function deleteCustomMovie(movieId) {
+  const uid = getCurrentUid();
+  if (!uid) throw new Error('Sesión no inicializada.');
+  await deleteDoc(doc(db, 'customMovies', movieId));
 }
 
 export function subscribeRoomData({ onProfiles, onVotes, onWatched, onCustomMovies, onError }) {
