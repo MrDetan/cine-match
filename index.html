@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B0D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CineMatch" />
+  <title>CineMatch — Películas en pareja</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/outfit@5.2.5/index.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="device-frame">
+    <!-- ==================== ONBOARDING ==================== -->
+    <section id="onboarding-screen" class="screen onboarding-screen" aria-label="Bienvenida">
+      <div class="onboarding-inner">
+        <div class="brand-mark-wrap">
+          <img src="./icon.svg" alt="" class="brand-icon" width="64" height="64" />
+        </div>
+
+        <div class="onboarding-copy">
+          <h1 class="brand-title">CineMatch</h1>
+          <p class="brand-subtitle">Deslicen películas y descubran al instante cuáles quieren ver juntos.</p>
+        </div>
+
+        <div id="onboarding-presence" class="presence-pill hidden" aria-live="polite">
+          <span class="presence-dot"></span>
+          <span id="onboarding-presence-text"></span>
+        </div>
+
+        <form id="onboarding-form" class="onboarding-form" novalidate>
+          <div class="field-group">
+            <label for="name-input" class="field-label">¿Cómo te llamas?</label>
+            <input
+              id="name-input"
+              name="name"
+              type="text"
+              class="text-input"
+              placeholder="Ej. Ana o Carlos"
+              autocomplete="given-name"
+              maxlength="24"
+              required
+            />
+            <p class="field-hint">Solo se usa para mostrar quién dio match en la sala compartida.</p>
+            <p id="name-error" class="field-error hidden" role="alert"></p>
+          </div>
+
+          <button id="btn-enter" type="submit" class="btn btn-primary btn-block">
+            <span id="btn-enter-label">Entrar a votar</span>
+            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <p id="onboarding-sync-note" class="sync-footnote">
+          <i class="ph ph-cloud-check" aria-hidden="true"></i>
+          <span>Conectando con la sala…</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN APP ==================== -->
+    <div id="app-shell" class="app-shell hidden">
+      <!-- Top bar -->
+      <header class="topbar">
+        <button id="btn-profile" type="button" class="user-chip" aria-label="Abrir perfil y sala">
+          <span id="user-avatar" class="user-avatar" aria-hidden="true">A</span>
+          <span class="user-chip-text">
+            <span id="user-name-label" class="user-name">Usuario</span>
+            <span id="partner-status" class="partner-status">Sala compartida</span>
+          </span>
+        </button>
+
+        <div class="topbar-actions">
+          <button id="btn-toggle-filters" type="button" class="icon-btn" aria-label="Filtrar por género" aria-expanded="false">
+            <i class="ph ph-sliders-horizontal" aria-hidden="true"></i>
+            <span id="filter-active-dot" class="dot-indicator hidden"></span>
+          </button>
+          <button id="btn-open-add" type="button" class="icon-btn" aria-label="Agregar película">
+            <i class="ph ph-plus" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Collapsible Genre Filter Strip (Swipe view) -->
+      <div id="filter-drawer" class="filter-drawer hidden" role="region" aria-label="Filtros de género">
+        <div id="genre-pills" class="genre-pills"></div>
+      </div>
+
+      <!-- Active Filter Banner (shown when drawer collapsed & genre != Todas) -->
+      <div id="active-filter-bar" class="active-filter-bar hidden">
+        <span id="active-filter-label" class="active-filter-label"></span>
+        <button id="btn-clear-filter" type="button" class="text-btn">Mostrar todas</button>
+      </div>
+
+      <!-- Stage -->
+      <main class="stage">
+        <!-- VIEW 1: SWIPE DECK -->
+        <section id="swipe-view" class="view swipe-view" aria-label="Explorar películas">
+          <div class="deck-area">
+            <div id="deck-loading" class="deck-skeleton" aria-label="Cargando películas">
+              <div class="skeleton-shimmer"></div>
+            </div>
+
+            <div id="card-stack" class="card-stack hidden"></div>
+
+            <div id="deck-empty" class="empty-card hidden">
+              <div class="empty-icon-wrap">
+                <i class="ph ph-film-strip" aria-hidden="true"></i>
+              </div>
+              <h2 id="empty-deck-title" class="empty-title">Viste todas las películas</h2>
+              <p id="empty-deck-body" class="empty-body">Ya votaste todo el catálogo disponible en este filtro.</p>
+              <div class="empty-actions">
+                <button id="btn-empty-clear-filter" type="button" class="btn btn-primary hidden">Ver todos los géneros</button>
+                <button id="btn-empty-go-matches" type="button" class="btn btn-primary">Ver Matches</button>
+                <button id="btn-empty-add-movie" type="button" class="btn btn-secondary">Agregar película</button>
+                <button id="btn-empty-reset" type="button" class="text-btn">Reiniciar mis votos</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-bar" aria-label="Acciones de votación">
+            <button id="btn-undo" type="button" class="circle-btn circle-btn-sm" aria-label="Deshacer último voto" disabled>
+              <i class="ph ph-arrow-u-up-left" aria-hidden="true"></i>
+            </button>
+            <button id="btn-pass" type="button" class="circle-btn circle-btn-lg circle-btn-pass" aria-label="No me gusta">
+              <i class="ph ph-x" aria-hidden="true"></i>
+            </button>
+            <button id="btn-like" type="button" class="circle-btn circle-btn-lg circle-btn-like" aria-label="Me gusta">
+              <i class="ph-fill ph-heart" aria-hidden="true"></i>
+            </button>
+            <button id="btn-info" type="button" class="circle-btn circle-btn-sm" aria-label="Ver detalles de película">
+              <i class="ph ph-info" aria-hidden="true"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- VIEW 2: MATCHES -->
+        <section id="matches-view" class="view matches-view hidden" aria-label="Lista de matches">
+          <div class="matches-header">
+            <div>
+              <h2 class="section-heading">Matches</h2>
+              <p id="matches-summary" class="section-sub">Películas que ambos quieren ver</p>
+            </div>
+            <button id="btn-roulette" type="button" class="btn btn-pill-sm btn-accent-soft hidden">
+              <i class="ph ph-shuffle" aria-hidden="true"></i>
+              <span>Al azar</span>
+            </button>
+          </div>
+
+          <div class="subtabs" role="tablist" aria-label="Filtrar lista">
+            <button type="button" class="subtab is-active" data-subtab="unwatched" role="tab" aria-selected="true">
+              Por ver <span id="count-unwatched" class="subtab-count">0</span>
+            </button>
+            <button type="button" class="subtab" data-subtab="watched" role="tab" aria-selected="false">
+              Vistas <span id="count-watched" class="subtab-count">0</span>
+            </button>
+            <button type="button" class="subtab" data-subtab="mylikes" role="tab" aria-selected="false">
+              Mis likes <span id="count-mylikes" class="subtab-count">0</span>
+            </button>
+          </div>
+
+          <div id="matches-list" class="matches-list"></div>
+
+          <div id="matches-empty" class="empty-inline hidden">
+            <div class="empty-icon-wrap">
+              <i class="ph ph-heart" aria-hidden="true"></i>
+            </div>
+            <h3 id="matches-empty-title" class="empty-title">Aún no hay matches</h3>
+            <p id="matches-empty-body" class="empty-body">Cuando ambos le den Me gusta a la misma película, aparecerá aquí al instante.</p>
+            <button id="btn-matches-go-swipe" type="button" class="btn btn-primary">Seguir votando</button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav" aria-label="Navegación principal">
+        <button id="nav-swipe" type="button" class="nav-tab is-active" data-tab="swipe" aria-current="page">
+          <i class="ph-fill ph-film-strip" aria-hidden="true"></i>
+          <span>Películas</span>
+        </button>
+        <button id="nav-matches" type="button" class="nav-tab" data-tab="matches">
+          <span class="nav-icon-wrap">
+            <i class="ph-fill ph-heart" aria-hidden="true"></i>
+            <span id="nav-match-badge" class="nav-badge hidden">0</span>
+          </span>
+          <span>Matches</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ==================== MATCH CELEBRATION MODAL ==================== -->
+    <div id="match-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="match-modal-title">
+      <div class="match-card-modal">
+        <span class="match-kicker">
+          <i class="ph-fill ph-heart" aria-hidden="true"></i>
+          Coincidencia
+        </span>
+        <h2 id="match-modal-title" class="match-headline">¡Es Match!</h2>
+        <p id="match-modal-sub" class="match-sub"></p>
+
+        <div class="match-poster-frame">
+          <img id="match-modal-poster" src="" alt="" referrerpolicy="no-referrer" />
+        </div>
+
+        <h3 id="match-modal-movie" class="match-movie-title"></h3>
+        <p id="match-modal-meta" class="match-movie-meta"></p>
+
+        <div class="modal-stack-actions">
+          <button id="btn-match-view-list" type="button" class="btn btn-primary btn-block">Ver Matches</button>
+          <button id="btn-match-continue" type="button" class="btn btn-secondary btn-block">Seguir votando</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== RANDOM ROULETTE MODAL ==================== -->
+    <div id="roulette-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="roulette-title">
+      <div class="match-card-modal">
+        <span class="match-kicker">
+          <i class="ph ph-shuffle" aria-hidden="true"></i>
+          Elección para hoy
+        </span>
+        <h2 id="roulette-title" class="match-headline">Hoy toca ver…</h2>
+
+        <div id="roulette-poster-frame" class="match-poster-frame">
+          <img id="roulette-poster" src="" alt="" referrerpolicy="no-referrer" />
+        </div>
+
+        <h3 id="roulette-movie-title" class="match-movie-title"></h3>
+        <p id="roulette-movie-meta" class="match-movie-meta"></p>
+
+        <div class="modal-stack-actions">
+          <button id="btn-roulette-again" type="button" class="btn btn-primary btn-block">Volver a sortear</button>
+          <button id="btn-roulette-close" type="button" class="btn btn-secondary btn-block">Listo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MOVIE DETAIL BOTTOM SHEET ==================== -->
+    <div id="detail-sheet" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <div class="bottom-sheet">
+        <div class="sheet-handle-bar" aria-hidden="true"><span></span></div>
+        <button id="btn-close-detail" type="button" class="sheet-close-btn" aria-label="Cerrar detalles">
+          <i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+
+        <div class="detail-scroll">
+          <div class="detail-hero">
+            <img id="detail-poster" class="detail-poster" src="" alt="" referrerpolicy="no-referrer" />
+            <div class="detail-hero-info">
+              <h2 id="detail-title" class="detail-title"></h2>
+              <p id="detail-original" class="detail-original"></p>
+              <div id="detail-meta" class="detail-meta-row"></div>
+              <div id="detail-genres" class="genre-tags"></div>
+            </div>
+          </div>
+
+          <div id="detail-likes-banner" class="detail-likes-banner hidden"></div>
+
+          <div class="detail-section">
+            <h3 class="detail-label">Sinopsis</h3>
+            <p id="detail-synopsis" class="detail-synopsis"></p>
+          </div>
+
+          <div id="detail-director-wrap" class="detail-section">
+            <h3 class="detail-label">Dirección</h3>
+            <p id="detail-director" class="detail-text"></p>
+          </div>
+        </div>
+
+        <div id="detail-footer" class="sheet-footer"></div>
+      </div>
+    </div>
+
+    <!-- ==================== ADD MOVIE BOTTOM SHEET ==================== -->
+    <div id="add-movie-sheet" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="add-movie-heading">
+      <div class="bottom-sheet">
+        <div class="sheet-handle-bar" aria-hidden="true"><span></span></div>
+        <div class="sheet-top-row">
+          <h2 id="add-movie-heading" class="sheet-title">Agregar película</h2>
+          <button id="btn-close-add" type="button" class="icon-btn icon-btn-subtle" aria-label="Cerrar">
+            <i class="ph ph-x" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <form id="add-movie-form" class="sheet-form" novalidate>
+          <div class="field-group">
+            <label for="add-title" class="field-label">Título</label>
+            <input id="add-title" name="title" type="text" class="text-input" placeholder="Ej. Shrek 2" maxlength="120" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="add-genre" class="field-label">Género</label>
+              <select id="add-genre" name="genre" class="text-input">
+                <option value="Comedia">Comedia</option>
+                <option value="Acción">Acción</option>
+                <option value="Romance">Romance</option>
+                <option value="Ciencia Ficción">Ciencia Ficción</option>
+                <option value="Terror">Terror</option>
+                <option value="Suspenso">Suspenso</option>
+                <option value="Drama">Drama</option>
+                <option value="Animación">Animación</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="add-year" class="field-label">Año</label>
+              <input id="add-year" name="year" type="number" class="text-input" min="1900" max="2035" value="2024" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="add-synopsis" class="field-label">Sinopsis breve (opcional)</label>
+            <textarea id="add-synopsis" name="synopsis" class="text-input text-area" rows="3" maxlength="400" placeholder="¿De qué trata o por qué quieren verla?"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="add-poster" class="field-label">URL del póster (opcional)</label>
+            <input id="add-poster" name="poster" type="url" class="text-input" placeholder="https://…" maxlength="500" />
+          </div>
+
+          <p id="add-movie-error" class="field-error hidden" role="alert"></p>
+
+          <button id="btn-submit-movie" type="submit" class="btn btn-primary btn-block">
+            Agregar a la sala
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== PROFILE & ROOM SHEET ==================== -->
+    <div id="profile-sheet" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profile-heading">
+      <div class="bottom-sheet">
+        <div class="sheet-handle-bar" aria-hidden="true"><span></span></div>
+        <div class="sheet-top-row">
+          <h2 id="profile-heading" class="sheet-title">Tu perfil y sala</h2>
+          <button id="btn-close-profile" type="button" class="icon-btn icon-btn-subtle" aria-label="Cerrar">
+            <i class="ph ph-x" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="sheet-scroll-body">
+          <form id="profile-name-form" class="profile-form" novalidate>
+            <div class="field-group">
+              <label for="profile-name-input" class="field-label">Tu nombre</label>
+              <div class="inline-input-row">
+                <input id="profile-name-input" type="text" class="text-input" maxlength="24" required />
+                <button type="submit" class="btn btn-primary btn-compact">Guardar</button>
+              </div>
+              <p id="profile-name-error" class="field-error hidden" role="alert"></p>
+            </div>
+          </form>
+
+          <div class="room-block">
+            <h3 class="detail-label">Personas en la sala</h3>
+            <div id="room-participants-list" class="participants-list"></div>
+          </div>
+
+          <div class="room-block">
+            <h3 class="detail-label">Tus votos</h3>
+            <p class="field-hint">Puedes reiniciar solo tus votos si quieres volver a deslizar el catálogo desde cero.</p>
+            <div id="reset-votes-area" class="reset-area">
+              <button id="btn-ask-reset" type="button" class="btn btn-danger-outline btn-block">
+                Reiniciar mis votos
+              </button>
+              <div id="reset-confirm-box" class="reset-confirm hidden">
+                <p class="reset-confirm-text">¿Borrar todos tus votos? Los votos de la otra persona no se borran.</p>
+                <div class="reset-confirm-actions">
+                  <button id="btn-cancel-reset" type="button" class="btn btn-secondary">Cancelar</button>
+                  <button id="btn-confirm-reset" type="button" class="btn btn-primary">Sí, reiniciar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST ==================== -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

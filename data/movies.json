@@ -1,0 +1,1521 @@
+[
+  {
+    "id": "interstellar",
+    "imdbId": "tt0816692",
+    "title": "Interestelar",
+    "originalTitle": "Interstellar",
+    "year": 2014,
+    "duration": 169,
+    "rating": 8.7,
+    "genres": [
+      "Ciencia Ficción",
+      "Drama"
+    ],
+    "director": "Christopher Nolan",
+    "synopsis": "Con la Tierra al borde del colapso, un ex piloto cruza un agujero de gusano junto a un equipo de científicos para encontrar un nuevo hogar para la humanidad.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "inception",
+    "imdbId": "tt1375666",
+    "title": "El Origen",
+    "originalTitle": "Inception",
+    "year": 2010,
+    "duration": 148,
+    "rating": 8.8,
+    "genres": [
+      "Ciencia Ficción",
+      "Acción"
+    ],
+    "director": "Christopher Nolan",
+    "synopsis": "Un ladrón experto en robar secretos dentro del subconsciente acepta el reto contrario: plantar una idea en la mente de un heredero corporativo.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "dune-part-two",
+    "imdbId": "tt15239678",
+    "title": "Duna: Parte Dos",
+    "originalTitle": "Dune: Part Two",
+    "year": 2024,
+    "duration": 166,
+    "rating": 8.5,
+    "genres": [
+      "Ciencia Ficción",
+      "Acción"
+    ],
+    "director": "Denis Villeneuve",
+    "synopsis": "Paul Atreides se une a Chani y a los Fremen en Arrakis mientras busca venganza contra quienes destruyeron a su familia y enfrenta un destino que podría incendiar el universo.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "blade-runner-2049",
+    "imdbId": "tt1856101",
+    "title": "Blade Runner 2049",
+    "originalTitle": "Blade Runner 2049",
+    "year": 2017,
+    "duration": 164,
+    "rating": 8,
+    "genres": [
+      "Ciencia Ficción",
+      "Suspenso"
+    ],
+    "director": "Denis Villeneuve",
+    "synopsis": "Un joven replicante de la policía de Los Ángeles descubre un secreto enterrado hace décadas que lo lleva a rastrear al desaparecido Rick Deckard.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNzA1Njg4NzYxOV5BMl5BanBnXkFtZTgwODk5NjU3MzI@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "arrival",
+    "imdbId": "tt2543164",
+    "title": "La Llegada",
+    "originalTitle": "Arrival",
+    "year": 2016,
+    "duration": 116,
+    "rating": 7.9,
+    "genres": [
+      "Ciencia Ficción",
+      "Drama"
+    ],
+    "director": "Denis Villeneuve",
+    "synopsis": "Cuando doce naves extraterrestres descienden por todo el planeta, una lingüista intenta descifrar su idioma antes de que las potencias mundiales inicien una guerra.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTExMzU0ODcxNDheQTJeQWpwZ15BbWU4MDE1OTI4MzAy._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "the-matrix",
+    "imdbId": "tt0133093",
+    "title": "Matrix",
+    "originalTitle": "The Matrix",
+    "year": 1999,
+    "duration": 136,
+    "rating": 8.7,
+    "genres": [
+      "Ciencia Ficción",
+      "Acción"
+    ],
+    "director": "Lana y Lilly Wachowski",
+    "synopsis": "Un programador descubre que el mundo cotidiano es una simulación creada por máquinas y se une a un grupo rebelde para liberar a la humanidad.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BN2NmN2VhMTQtMDNiOS00NDlhLTliMjgtODE2ZTY0ODQyNDRhXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "the-martian",
+    "imdbId": "tt3659388",
+    "title": "Misión Rescate",
+    "originalTitle": "The Martian",
+    "year": 2015,
+    "duration": 144,
+    "rating": 8,
+    "genres": [
+      "Ciencia Ficción",
+      "Comedia"
+    ],
+    "director": "Ridley Scott",
+    "synopsis": "Dado por muerto tras una tormenta en Marte, un astronauta botánico usa ingenio, ciencia y buen humor para sobrevivir mientras la NASA organiza su rescate.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTc2MTQ3MDA1Nl5BMl5BanBnXkFtZTgwODA3OTI4NjE@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "everything-everywhere",
+    "imdbId": "tt6710474",
+    "title": "Todo en todas partes al mismo tiempo",
+    "originalTitle": "Everything Everywhere All at Once",
+    "year": 2022,
+    "duration": 139,
+    "rating": 7.8,
+    "genres": [
+      "Ciencia Ficción",
+      "Comedia"
+    ],
+    "director": "Daniel Kwan y Daniel Scheinert",
+    "synopsis": "La dueña abrumada de una lavandería descubre que puede conectarse con sus versiones de otros universos para salvar el multiverso y reconectar con su hija.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BOWNmMzAzZmQtNDQ1NC00Nzk5LTkyMmUtNGI2N2NkOWM4MzEyXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "ex-machina",
+    "imdbId": "tt0470752",
+    "title": "Ex Machina",
+    "originalTitle": "Ex Machina",
+    "year": 2014,
+    "duration": 108,
+    "rating": 7.7,
+    "genres": [
+      "Ciencia Ficción",
+      "Suspenso"
+    ],
+    "director": "Alex Garland",
+    "synopsis": "Un joven programador gana una semana en la mansión aislada de su jefe tecnológico para evaluar la conciencia real de una sofisticada androide.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTUxNzc0OTIxMV5BMl5BanBnXkFtZTgwNDI3NzU2NDE@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "back-to-the-future",
+    "imdbId": "tt0088763",
+    "title": "Volver al Futuro",
+    "originalTitle": "Back to the Future",
+    "year": 1985,
+    "duration": 116,
+    "rating": 8.5,
+    "genres": [
+      "Ciencia Ficción",
+      "Comedia"
+    ],
+    "director": "Robert Zemeckis",
+    "synopsis": "Marty McFly viaja accidentalmente a 1955 en el DeLorean de su amigo científico y debe lograr que sus padres se enamoren para no desaparecer.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZmM3ZjE0NzctNjBiOC00MDZmLTgzMTUtNGVlOWFlOTNiZDJiXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "her",
+    "imdbId": "tt1798709",
+    "title": "Ella",
+    "originalTitle": "Her",
+    "year": 2013,
+    "duration": 126,
+    "rating": 8,
+    "genres": [
+      "Ciencia Ficción",
+      "Romance"
+    ],
+    "director": "Spike Jonze",
+    "synopsis": "En un futuro cercano, un escritor solitario desarrolla un vínculo profundo e inesperado con un sistema operativo de inteligencia artificial diseñado para escucharlo.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMjA1Nzk0OTM2OF5BMl5BanBnXkFtZTgwNjU2NjEwMDE@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "jurassic-park",
+    "imdbId": "tt0107290",
+    "title": "Parque Jurásico",
+    "originalTitle": "Jurassic Park",
+    "year": 1993,
+    "duration": 127,
+    "rating": 8.2,
+    "genres": [
+      "Ciencia Ficción",
+      "Acción"
+    ],
+    "director": "Steven Spielberg",
+    "synopsis": "Un excéntrico millonario invita a un grupo de expertos a recorrer su parque temático de dinosaurios clonados justo cuando un sabotaje apaga toda la seguridad.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMjM2MDgxMDg0Nl5BMl5BanBnXkFtZTgwNTM2OTM5NDE@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "the-dark-knight",
+    "imdbId": "tt0468569",
+    "title": "Batman: El Caballero de la Noche",
+    "originalTitle": "The Dark Knight",
+    "year": 2008,
+    "duration": 152,
+    "rating": 9,
+    "genres": [
+      "Acción",
+      "Suspenso"
+    ],
+    "director": "Christopher Nolan",
+    "synopsis": "Cuando el Joker desata el caos en Ciudad Gótica, Batman, el teniente Gordon y el fiscal Harvey Dent enfrentan su prueba moral más dura.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "mad-max-fury-road",
+    "imdbId": "tt1392190",
+    "title": "Mad Max: Furia en el Camino",
+    "originalTitle": "Mad Max: Fury Road",
+    "year": 2015,
+    "duration": 120,
+    "rating": 8.1,
+    "genres": [
+      "Acción",
+      "Ciencia Ficción"
+    ],
+    "director": "George Miller",
+    "synopsis": "En un desierto postapocalíptico, un viajero solitario ayuda a Imperator Furiosa a escapar de un tirano en una persecución imparable por el páramo.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZDRkODJhOTgtOTc1OC00NTgzLTk4NjItNDgxZDY4YjlmNDY2XkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "john-wick",
+    "imdbId": "tt2911666",
+    "title": "John Wick",
+    "originalTitle": "John Wick",
+    "year": 2014,
+    "duration": 101,
+    "rating": 7.4,
+    "genres": [
+      "Acción",
+      "Suspenso"
+    ],
+    "director": "Chad Stahelski",
+    "synopsis": "Un legendario asesino retirado vuelve al inframundo criminal cuando unos mafiosos le roban el auto y acaban con el último regalo de su esposa fallecida.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTU2NjA1ODgzMF5BMl5BanBnXkFtZTgwMTM2MTI4MjE@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "top-gun-maverick",
+    "imdbId": "tt1745960",
+    "title": "Top Gun: Maverick",
+    "originalTitle": "Top Gun: Maverick",
+    "year": 2022,
+    "duration": 130,
+    "rating": 8.2,
+    "genres": [
+      "Acción",
+      "Drama"
+    ],
+    "director": "Joseph Kosinski",
+    "synopsis": "Tras más de treinta años de servicio, Pete Mitchell regresa a la escuela Top Gun para entrenar a una nueva generación de pilotos en una misión casi imposible.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMDBkZDNjMWEtOTdmMi00NmExLTg5MmMtNTFlYTJlNWY5YTdmXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "gladiator",
+    "imdbId": "tt0172495",
+    "title": "Gladiador",
+    "originalTitle": "Gladiator",
+    "year": 2000,
+    "duration": 155,
+    "rating": 8.5,
+    "genres": [
+      "Acción",
+      "Drama"
+    ],
+    "director": "Ridley Scott",
+    "synopsis": "Traicionado por el ambicioso hijo del emperador, un general romano esclavizado lucha en la arena del Coliseo para vengar a su familia.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYWQ4YmNjYjEtOWE1Zi00Y2U4LWI4NTAtMTU0MjkxNWQ1ZmJiXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "bullet-train",
+    "imdbId": "tt12593682",
+    "title": "Tren Bala",
+    "originalTitle": "Bullet Train",
+    "year": 2022,
+    "duration": 127,
+    "rating": 7.3,
+    "genres": [
+      "Acción",
+      "Comedia"
+    ],
+    "director": "David Leitch",
+    "synopsis": "Un asesino con pésima suerte sube a un tren de alta velocidad en Japón para recoger un maletín, sin saber que viaja rodeado de otros sicarios con el mismo objetivo.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BODUyZjkxZDMtZGI3ZC00ZmEwLTgwMTUtYTU4OTQ5YjU4ZjRlXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "baby-driver",
+    "imdbId": "tt3890160",
+    "title": "Baby: El Aprendiz del Crimen",
+    "originalTitle": "Baby Driver",
+    "year": 2017,
+    "duration": 113,
+    "rating": 7.5,
+    "genres": [
+      "Acción",
+      "Suspenso"
+    ],
+    "director": "Edgar Wright",
+    "synopsis": "Un joven conductor de fugas que depende de la música para marcar el ritmo de cada escape intenta dejar el crimen atrás tras conocer a la mujer de sus sueños.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMjM3MjQ1MzkxNl5BMl5BanBnXkFtZTgwODk1ODgyMjI@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "mission-impossible-fallout",
+    "imdbId": "tt4912910",
+    "title": "Misión Imposible: Repercusión",
+    "originalTitle": "Mission: Impossible - Fallout",
+    "year": 2018,
+    "duration": 147,
+    "rating": 7.7,
+    "genres": [
+      "Acción",
+      "Suspenso"
+    ],
+    "director": "Christopher McQuarrie",
+    "synopsis": "Después de que una operación sale mal, Ethan Hunt y su equipo compiten contrarreloj por París, Londres y Cachemira para evitar una catástrofe nuclear.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZmUwZTg2YmMtMmZjOS00ZDYwLWI2ZDgtZDcyY2ZmMWMwZDdlXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "kill-bill-1",
+    "imdbId": "tt0266697",
+    "title": "Kill Bill: Volumen 1",
+    "originalTitle": "Kill Bill: Vol. 1",
+    "year": 2003,
+    "duration": 111,
+    "rating": 8.2,
+    "genres": [
+      "Acción",
+      "Suspenso"
+    ],
+    "director": "Quentin Tarantino",
+    "synopsis": "Tras despertar de un coma de cuatro años, una ex asesina emprende una implacable cacería contra el escuadrón que masacró su boda.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZmMyYzJlZmYtY2I3NC00NjAyLTkyZWItZjdjZDI1YTYyYTEwXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "the-lord-of-the-rings-1",
+    "imdbId": "tt0120737",
+    "title": "El Señor de los Anillos: La Comunidad del Anillo",
+    "originalTitle": "The Lord of the Rings: The Fellowship of the Ring",
+    "year": 2001,
+    "duration": 178,
+    "rating": 8.9,
+    "genres": [
+      "Acción",
+      "Drama"
+    ],
+    "director": "Peter Jackson",
+    "synopsis": "Un joven hobbit hereda un anillo de poder oscuro y emprende junto a ocho compañeros una peligrosa travesía para destruirlo en Mordor.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNzIxMDQ2YTctNDY4MC00ZTRhLTk4ODQtMTVlOWY4NTdiYmMwXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "pirates-of-the-caribbean",
+    "imdbId": "tt0325980",
+    "title": "Piratas del Caribe: La Maldición del Perla Negra",
+    "originalTitle": "Pirates of the Caribbean: The Curse of the Black Pearl",
+    "year": 2003,
+    "duration": 143,
+    "rating": 8.1,
+    "genres": [
+      "Acción",
+      "Comedia"
+    ],
+    "director": "Gore Verbinski",
+    "synopsis": "Un herrero se alía con el excéntrico capitán Jack Sparrow para rescatar a la hija del gobernador de una tripulación de piratas malditos.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNDhlMzEyNzItMTA5Mi00YWRhLThlNTktYTQyMTA0MDIyNDEyXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "the-batman",
+    "imdbId": "tt1877830",
+    "title": "Batman",
+    "originalTitle": "The Batman",
+    "year": 2022,
+    "duration": 176,
+    "rating": 7.8,
+    "genres": [
+      "Acción",
+      "Suspenso"
+    ],
+    "director": "Matt Reeves",
+    "synopsis": "En su segundo año combatiendo el crimen, Batman sigue el rastro de acertijos de un asesino que expone la corrupción más profunda de Ciudad Gótica.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMmU5NGJlMzAtMGNmOC00YjJjLTgyMzUtNjAyYmE4Njg5YWMyXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "superbad",
+    "imdbId": "tt0829482",
+    "title": "Supercool",
+    "originalTitle": "Superbad",
+    "year": 2007,
+    "duration": 113,
+    "rating": 7.6,
+    "genres": [
+      "Comedia"
+    ],
+    "director": "Greg Mottola",
+    "synopsis": "Dos mejores amigos a punto de graduarse de la preparatoria intentan conseguir bebidas para una fiesta legendaria, desatando una noche llena de enredos.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNjk0MzdlZGEtNTRkOC00ZDRiLWJkYjAtMzUzYTRiNzk1YTViXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "the-grand-budapest-hotel",
+    "imdbId": "tt2278388",
+    "title": "El Gran Hotel Budapest",
+    "originalTitle": "The Grand Budapest Hotel",
+    "year": 2014,
+    "duration": 99,
+    "rating": 8.1,
+    "genres": [
+      "Comedia",
+      "Drama"
+    ],
+    "director": "Wes Anderson",
+    "synopsis": "El impecable conserje de un legendario hotel europeo y su joven botones se ven envueltos en el robo de una pintura renacentista y una disputa familiar.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMzM5NjUxOTEyMl5BMl5BanBnXkFtZTgwNjEyMDM0MDE@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "knives-out",
+    "imdbId": "tt8946378",
+    "title": "Entre Navajas y Secretos",
+    "originalTitle": "Knives Out",
+    "year": 2019,
+    "duration": 130,
+    "rating": 7.9,
+    "genres": [
+      "Comedia",
+      "Suspenso"
+    ],
+    "director": "Rian Johnson",
+    "synopsis": "Cuando un famoso novelista de misterio aparece muerto tras su cumpleaños, un sagaz detective investiga a toda su excéntrica e interesada familia.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZDU5ZTRkYmItZjg0Mi00ZTQwLThjMWItNWM3MTMxMzVjZmVjXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "the-hangover",
+    "imdbId": "tt1119646",
+    "title": "¿Qué pasó ayer?",
+    "originalTitle": "The Hangover",
+    "year": 2009,
+    "duration": 100,
+    "rating": 7.7,
+    "genres": [
+      "Comedia"
+    ],
+    "director": "Todd Phillips",
+    "synopsis": "Tres amigos despiertan en Las Vegas sin recordar nada de la noche anterior, con un tigre en el baño y sin rastro del novio a horas de su boda.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNDI2MzBhNzgtOWYyOS00NDM2LWE0OGYtOGQ0M2FjMTI2NTllXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "scott-pilgrim",
+    "imdbId": "tt0446029",
+    "title": "Scott Pilgrim contra los ex de la chica de sus sueños",
+    "originalTitle": "Scott Pilgrim vs. the World",
+    "year": 2010,
+    "duration": 112,
+    "rating": 7.5,
+    "genres": [
+      "Comedia",
+      "Acción"
+    ],
+    "director": "Edgar Wright",
+    "synopsis": "Para poder salir con la misteriosa Ramona Flowers, un bajista despistado de Toronto debe derrotar en duelos épicos a sus siete malvados ex.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNTA5ZWMwNmYtNWI1ZS00NDRlLTkxNzktMzdhZDU2ZDhjNDJmXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "game-night",
+    "imdbId": "tt2704998",
+    "title": "Noche de Juegos",
+    "originalTitle": "Game Night",
+    "year": 2018,
+    "duration": 100,
+    "rating": 6.9,
+    "genres": [
+      "Comedia",
+      "Suspenso"
+    ],
+    "director": "John Francis Daley y Jonathan Goldstein",
+    "synopsis": "Una pareja competitiva y sus amigos creen estar resolviendo un secuestro ficticio durante su noche de juegos, hasta que descubren que el peligro es real.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMjI3ODkzNDk5MF5BMl5BanBnXkFtZTgwNTEyNjY2NDM@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "the-truman-show",
+    "imdbId": "tt0120382",
+    "title": "The Truman Show: Historia de una vida",
+    "originalTitle": "The Truman Show",
+    "year": 1998,
+    "duration": 103,
+    "rating": 8.2,
+    "genres": [
+      "Comedia",
+      "Drama"
+    ],
+    "director": "Peter Weir",
+    "synopsis": "Un hombre amable empieza a notar pistas extrañas de que su vida entera es un programa de televisión transmitido las 24 horas al mundo.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNzA3ZjZlNzYtMTdjMy00NjMzLTk5ZGYtMTkyYzNiOGM1YmM3XkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "barbie",
+    "imdbId": "tt1517268",
+    "title": "Barbie",
+    "originalTitle": "Barbie",
+    "year": 2023,
+    "duration": 114,
+    "rating": 6.8,
+    "genres": [
+      "Comedia"
+    ],
+    "director": "Greta Gerwig",
+    "synopsis": "Tras sufrir una crisis existencial en el mundo perfecto de Barbieland, Barbie viaja al mundo real junto a Ken para descubrir qué le está ocurriendo.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYjI3NDU0ZGYtYjA2YS00Y2RlLTgwZDAtYTE2YTM5ZjE1M2JlXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "shaun-of-the-dead",
+    "imdbId": "tt0365748",
+    "title": "El Desesperar de los Muertos",
+    "originalTitle": "Shaun of the Dead",
+    "year": 2004,
+    "duration": 99,
+    "rating": 7.9,
+    "genres": [
+      "Comedia",
+      "Terror"
+    ],
+    "director": "Edgar Wright",
+    "synopsis": "Un vendedor británico sin rumbo decide poner en orden su vida y recuperar a su ex novia justo el día en que Londres se llena de zombis.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNzNjZGE4YTUtOWU3OC00Mzg2LThjNWItMzUwYzEwMDgxYmVjXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "the-nice-guys",
+    "imdbId": "tt3799694",
+    "title": "Dos Tipos Peligrosos",
+    "originalTitle": "The Nice Guys",
+    "year": 2016,
+    "duration": 116,
+    "rating": 7.4,
+    "genres": [
+      "Comedia",
+      "Acción"
+    ],
+    "director": "Shane Black",
+    "synopsis": "En el Los Ángeles de los setenta, un detective privado torpe y un matón a sueldo forman una alianza improbable para encontrar a una joven desaparecida.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BM2YwNWZlZGEtYTEyZi00NjdjLWEwM2ItM2Q2MDMwZjkzMjk0XkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "mean-girls",
+    "imdbId": "tt0377092",
+    "title": "Chicas Pesadas",
+    "originalTitle": "Mean Girls",
+    "year": 2004,
+    "duration": 97,
+    "rating": 7.1,
+    "genres": [
+      "Comedia"
+    ],
+    "director": "Mark Waters",
+    "synopsis": "Tras crecer en África, Cady llega a una preparatoria estadounidense donde se infiltra en el grupo de las chicas más populares y aprende las reglas del caos adolescente.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMjE1MDQ4MjI1OV5BMl5BanBnXkFtZTcwNzcwODAzMw@@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "school-of-rock",
+    "imdbId": "tt0332379",
+    "title": "Escuela de Rock",
+    "originalTitle": "School of Rock",
+    "year": 2003,
+    "duration": 109,
+    "rating": 7.2,
+    "genres": [
+      "Comedia"
+    ],
+    "director": "Richard Linklater",
+    "synopsis": "Un guitarrista desempleado se hace pasar por maestro sustituto en un colegio estricto y convierte a su clase en una banda para ganar una batalla de rock.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BOTg2NDU4Mjg2NV5BMl5BanBnXkFtZTgwNjQ0MDIyMDI@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "la-la-land",
+    "imdbId": "tt3783958",
+    "title": "La La Land: Una Historia de Amor",
+    "originalTitle": "La La Land",
+    "year": 2016,
+    "duration": 128,
+    "rating": 8,
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "director": "Damien Chazelle",
+    "synopsis": "Una aspirante a actriz y un apasionado pianista de jazz se enamoran en Los Ángeles mientras luchan por equilibrar sus sueños con su relación.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMDllYjliOTUtMDJjZC00ODIzLWJmNGMtOWI2NzQxMjA2NzdlXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "eternal-sunshine",
+    "imdbId": "tt0338013",
+    "title": "Eterno Resplandor de una Mente sin Recuerdos",
+    "originalTitle": "Eternal Sunshine of the Spotless Mind",
+    "year": 2004,
+    "duration": 108,
+    "rating": 8.3,
+    "genres": [
+      "Romance",
+      "Ciencia Ficción"
+    ],
+    "director": "Michel Gondry",
+    "synopsis": "Al enterarse de que su ex novia borró sus recuerdos mediante un procedimiento médico, Joel decide hacer lo mismo, pero en el proceso intenta salvar lo que vivieron.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTY4NzcwODg3Nl5BMl5BanBnXkFtZTcwNTEwOTMyMw@@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "about-time",
+    "imdbId": "tt2194499",
+    "title": "Cuestión de Tiempo",
+    "originalTitle": "About Time",
+    "year": 2013,
+    "duration": 123,
+    "rating": 7.8,
+    "genres": [
+      "Romance",
+      "Comedia"
+    ],
+    "director": "Richard Curtis",
+    "synopsis": "Al cumplir 21 años, Tim descubre que los hombres de su familia pueden viajar al pasado y decide usar ese don para encontrar el amor y valorar cada día.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTA1ODUzMDA3NzFeQTJeQWpwZ15BbWU3MDgxMTYxNTk@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "pride-and-prejudice",
+    "imdbId": "tt0414387",
+    "title": "Orgullo y Prejuicio",
+    "originalTitle": "Pride & Prejudice",
+    "year": 2005,
+    "duration": 129,
+    "rating": 7.8,
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "director": "Joe Wright",
+    "synopsis": "En la Inglaterra rural del siglo XIX, la inteligente Elizabeth Bennet choca con el reservado señor Darcy entre malentendidos familiares y atracción inevitable.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMmZiNTU4N2UtNjAwOS00MmMwLTkwOTUtMWZhZTliZDg1ZjM2XkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "the-notebook",
+    "imdbId": "tt0332280",
+    "title": "Diario de una Pasión",
+    "originalTitle": "The Notebook",
+    "year": 2004,
+    "duration": 123,
+    "rating": 7.8,
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "director": "Nick Cassavetes",
+    "synopsis": "Un anciano lee en voz alta una intensa historia de amor juvenil entre dos jóvenes de mundos opuestos separados por la familia y la guerra.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZjE0ZjgzMzYtMTAxYi00NGMzLThmZDktNzFlMzA2MWRmYWQ0XkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "10-things-i-hate-about-you",
+    "imdbId": "tt0147800",
+    "title": "10 Cosas que Odio de Ti",
+    "originalTitle": "10 Things I Hate About You",
+    "year": 1999,
+    "duration": 97,
+    "rating": 7.3,
+    "genres": [
+      "Romance",
+      "Comedia"
+    ],
+    "director": "Gil Junger",
+    "synopsis": "Para poder invitar a salir a Bianca, un chico trama un plan para que el rebelde de la escuela conquiste a su irónica hermana mayor, Kat.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BOTQwYmRhNGQtODI2Mi00ZTRlLTk0Y2QtY2NkNjE1MGNhNTgwXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "before-sunrise",
+    "imdbId": "tt0112471",
+    "title": "Antes del Amanecer",
+    "originalTitle": "Before Sunrise",
+    "year": 1995,
+    "duration": 101,
+    "rating": 8.1,
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "director": "Richard Linklater",
+    "synopsis": "Dos desconocidos que coinciden en un tren deciden bajarse juntos en Viena y pasar toda la noche caminando y conversando antes de separarse al amanecer.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZDZhZmI1ZTUtYWI3NC00NTMwLTk3NWMtNDc0OGNjM2I0ZjlmXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "crazy-stupid-love",
+    "imdbId": "tt1570728",
+    "title": "Loco y Estúpido Amor",
+    "originalTitle": "Crazy, Stupid, Love.",
+    "year": 2011,
+    "duration": 118,
+    "rating": 7.4,
+    "genres": [
+      "Romance",
+      "Comedia"
+    ],
+    "director": "Glenn Ficarra y John Requa",
+    "synopsis": "Tras un divorcio inesperado, un hombre tranquilo recibe lecciones de conquista de un soltero empedernido sin imaginar cómo se cruzarán sus vidas.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTg2MjkwMTM0NF5BMl5BanBnXkFtZTcwMzc4NDg2NQ@@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "notting-hill",
+    "imdbId": "tt0125439",
+    "title": "Un Lugar Llamado Notting Hill",
+    "originalTitle": "Notting Hill",
+    "year": 1999,
+    "duration": 124,
+    "rating": 7.2,
+    "genres": [
+      "Romance",
+      "Comedia"
+    ],
+    "director": "Roger Michell",
+    "synopsis": "La tranquila rutina del dueño de una pequeña librería de Londres cambia por completo cuando la actriz más famosa del mundo entra por su puerta.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZjY3YWI5OTMtYTdlNy00ZTZiLWEwYjItN2M1MGVkMDM4ZDExXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "past-lives",
+    "imdbId": "tt13238346",
+    "title": "Vidas Pasadas",
+    "originalTitle": "Past Lives",
+    "year": 2023,
+    "duration": 105,
+    "rating": 7.8,
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "director": "Celine Song",
+    "synopsis": "Dos amigos de la infancia separados al emigrar de Corea del Sur se reencuentran en Nueva York veinte años después y reflexionan sobre el amor y las decisiones.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYjQyMTNhNjUtN2VmYy00NWRhLTkwOTctMGVmNTBmNDIxYjZhXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "500-days-of-summer",
+    "imdbId": "tt1022603",
+    "title": "500 Días con Ella",
+    "originalTitle": "(500) Days of Summer",
+    "year": 2009,
+    "duration": 95,
+    "rating": 7.7,
+    "genres": [
+      "Romance",
+      "Comedia"
+    ],
+    "director": "Marc Webb",
+    "synopsis": "Un romántico empedernido repasa en desorden los 500 días de su relación con Summer, una mujer encantadora que no cree en el amor verdadero.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTk5MjM4OTU1OV5BMl5BanBnXkFtZTcwODkzNDIzMw@@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "palm-springs",
+    "imdbId": "tt9484998",
+    "title": "Palm Springs",
+    "originalTitle": "Palm Springs",
+    "year": 2020,
+    "duration": 90,
+    "rating": 7.4,
+    "genres": [
+      "Romance",
+      "Comedia"
+    ],
+    "director": "Max Barbakow",
+    "synopsis": "Dos invitados a una boda en el desierto quedan atrapados viviendo el mismo día una y otra vez, descubriendo que escapar del bucle quizá no sea lo más difícil.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BY2VkNGY0MTMtMjEzZi00OThkLWJiOTMtNGU4ZGNjZDE5ZGIyXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "get-out",
+    "imdbId": "tt5052448",
+    "title": "¡Huye!",
+    "originalTitle": "Get Out",
+    "year": 2017,
+    "duration": 104,
+    "rating": 7.8,
+    "genres": [
+      "Terror",
+      "Suspenso"
+    ],
+    "director": "Jordan Peele",
+    "synopsis": "Un joven fotógrafo viaja a conocer a la familia de su novia en una finca apartada, donde comportamientos cada vez más inquietantes revelan un oscuro secreto.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMjUxMDQwNjcyNl5BMl5BanBnXkFtZTgwNzcwMzc0MTI@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "the-conjuring",
+    "imdbId": "tt1457767",
+    "title": "El Conjuro",
+    "originalTitle": "The Conjuring",
+    "year": 2013,
+    "duration": 112,
+    "rating": 7.5,
+    "genres": [
+      "Terror",
+      "Suspenso"
+    ],
+    "director": "James Wan",
+    "synopsis": "Los investigadores paranormales Ed y Lorraine Warren acuden a ayudar a una familia aterrorizada por una presencia maligna en su nueva granja.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTM3NjA1NDMyMV5BMl5BanBnXkFtZTcwMDQzNDMzOQ@@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "a-quiet-place",
+    "imdbId": "tt6644200",
+    "title": "Un Lugar en Silencio",
+    "originalTitle": "A Quiet Place",
+    "year": 2018,
+    "duration": 90,
+    "rating": 7.5,
+    "genres": [
+      "Terror",
+      "Ciencia Ficción"
+    ],
+    "director": "John Krasinski",
+    "synopsis": "En un mundo invadido por criaturas ciegas que cazan por el sonido, una familia debe vivir en silencio absoluto para sobrevivir.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMjI0MDMzNTQ0M15BMl5BanBnXkFtZTgwMTM5NzM3NDM@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "hereditary",
+    "imdbId": "tt7784604",
+    "title": "El Legado del Diablo",
+    "originalTitle": "Hereditary",
+    "year": 2018,
+    "duration": 127,
+    "rating": 7.3,
+    "genres": [
+      "Terror",
+      "Drama"
+    ],
+    "director": "Ari Aster",
+    "synopsis": "Tras la muerte de su reservada abuela, una familia comienza a desmoronarse mientras sucesos perturbadores sacan a la luz una herencia siniestra.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNTEyZGQwODctYWJjZi00NjFmLTg3YmEtMzlhNjljOGZhMWMyXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "it-2017",
+    "imdbId": "tt1396484",
+    "title": "Eso",
+    "originalTitle": "It",
+    "year": 2017,
+    "duration": 135,
+    "rating": 7.3,
+    "genres": [
+      "Terror"
+    ],
+    "director": "Andy Muschietti",
+    "synopsis": "En el verano de 1989, un grupo de niños marginados de Derry une fuerzas para enfrentar a una entidad cambiaformas que adopta el rostro del payaso Pennywise.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZGZmOTZjNzUtOTE4OS00OGM3LWJiNGEtZjk4Yzg2M2Q1YzYxXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "the-shining",
+    "imdbId": "tt0081505",
+    "title": "El Resplandor",
+    "originalTitle": "The Shining",
+    "year": 1980,
+    "duration": 146,
+    "rating": 8.4,
+    "genres": [
+      "Terror",
+      "Suspenso"
+    ],
+    "director": "Stanley Kubrick",
+    "synopsis": "Un escritor acepta cuidar un aislado hotel de montaña durante el invierno junto a su familia, donde una presencia oscura lo empuja a la locura.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNmM5ZThhY2ItOGRjOS00NzZiLWEwYTItNDgyMjFkOTgxMmRiXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "scream",
+    "imdbId": "tt0117571",
+    "title": "Scream: Grita antes de morir",
+    "originalTitle": "Scream",
+    "year": 1996,
+    "duration": 111,
+    "rating": 7.4,
+    "genres": [
+      "Terror",
+      "Suspenso"
+    ],
+    "director": "Wes Craven",
+    "synopsis": "Un asesino enmascarado obsesionado con las reglas de las películas de terror acecha a una estudiante y a sus amigos en un tranquilo pueblo de California.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMjA2NjU5MTg5OF5BMl5BanBnXkFtZTgwOTkyMzQxMDE@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "alien",
+    "imdbId": "tt0078748",
+    "title": "Alien: El Octavo Pasajero",
+    "originalTitle": "Alien",
+    "year": 1979,
+    "duration": 117,
+    "rating": 8.5,
+    "genres": [
+      "Terror",
+      "Ciencia Ficción"
+    ],
+    "director": "Ridley Scott",
+    "synopsis": "La tripulación de una nave espacial comercial responde a una señal de auxilio y termina encerrada a bordo con un depredador letal.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BN2NhMDk2MmEtZDQzOC00MmY5LThhYzAtMDdjZGFjOGZjMjdjXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "talk-to-me",
+    "imdbId": "tt10638522",
+    "title": "Háblame",
+    "originalTitle": "Talk to Me",
+    "year": 2022,
+    "duration": 95,
+    "rating": 7.1,
+    "genres": [
+      "Terror"
+    ],
+    "director": "Danny y Michael Philippou",
+    "synopsis": "Un grupo de amigos descubre cómo invocar espíritus usando una mano embalsamada, pero una de ellas cruza el límite y libera fuerzas aterradoras.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BY2I2NzJmY2YtYTM3Ni00ZGJhLThkZTItODFhMzhlZjZkMDQ5XkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "train-to-busan",
+    "imdbId": "tt5700672",
+    "title": "Estación Zombie",
+    "originalTitle": "Busanhaeng",
+    "year": 2016,
+    "duration": 118,
+    "rating": 7.6,
+    "genres": [
+      "Terror",
+      "Acción"
+    ],
+    "director": "Yeon Sang-ho",
+    "synopsis": "Un brote viral estalla en Corea del Sur justo cuando un padre y su hija pequeña viajan en un tren bala rumbo a Busan, obligando a los pasajeros a luchar por sobrevivir.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BODA3OTM4NWQtMjU1OS00NzA2LTlhZDAtYjU2YjM5MWUxNTdiXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "midsommar",
+    "imdbId": "tt8772262",
+    "title": "Midsommar: El Terror no Espera la Noche",
+    "originalTitle": "Midsommar",
+    "year": 2019,
+    "duration": 148,
+    "rating": 7.1,
+    "genres": [
+      "Terror",
+      "Suspenso"
+    ],
+    "director": "Ari Aster",
+    "synopsis": "Una pareja en crisis viaja con amigos a un festival de verano en una remota aldea sueca donde las tradiciones luminosas esconden un ritual perturbador.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMzQxNzQzOTQwM15BMl5BanBnXkFtZTgwMDQ2NTcwODM@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "the-sixth-sense",
+    "imdbId": "tt0167404",
+    "title": "Sexto Sentido",
+    "originalTitle": "The Sixth Sense",
+    "year": 1999,
+    "duration": 107,
+    "rating": 8.2,
+    "genres": [
+      "Terror",
+      "Suspenso"
+    ],
+    "director": "M. Night Shyamalan",
+    "synopsis": "Un psicólogo infantil intenta ayudar a un niño tímido que asegura poder ver y hablar con personas que ya fallecieron.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZWQ2OTY0M2UtMTQxNC00MmIzLTllNDQtNDQ0MTQyYzI2M2ZiXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "parasite",
+    "imdbId": "tt6751668",
+    "title": "Parásitos",
+    "originalTitle": "Gisaengchung",
+    "year": 2019,
+    "duration": 132,
+    "rating": 8.5,
+    "genres": [
+      "Suspenso",
+      "Drama"
+    ],
+    "director": "Bong Joon-ho",
+    "synopsis": "Una familia sin empleo logra infiltrarse poco a poco en la lujosa casa de unos empresarios adinerados, hasta que un descubrimiento inesperado desata el caos.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYjk1Y2U4MjQtY2ZiNS00OWQyLWI3MmYtZWUwNmRjYWRiNWNhXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "shutter-island",
+    "imdbId": "tt1130884",
+    "title": "La Isla Siniestra",
+    "originalTitle": "Shutter Island",
+    "year": 2010,
+    "duration": 138,
+    "rating": 8.2,
+    "genres": [
+      "Suspenso"
+    ],
+    "director": "Martin Scorsese",
+    "synopsis": "Dos alguaciles investigan la misteriosa desaparición de una paciente en un hospital psiquiátrico ubicado en una isla azotada por la tormenta.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BN2FjNWExYzEtY2YzOC00YjNlLTllMTQtNmIwM2Q1YzBhOWM1XkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "gone-girl",
+    "imdbId": "tt2267998",
+    "title": "Perdida",
+    "originalTitle": "Gone Girl",
+    "year": 2014,
+    "duration": 149,
+    "rating": 8.1,
+    "genres": [
+      "Suspenso",
+      "Drama"
+    ],
+    "director": "David Fincher",
+    "synopsis": "El día de su quinto aniversario, Amy desaparece sin dejar rastro y la presión mediática pronto convierte a su esposo en el principal sospechoso.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTk0MDQ3MzAzOV5BMl5BanBnXkFtZTgwNzU1NzE3MjE@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "se7en",
+    "imdbId": "tt0114369",
+    "title": "Se7en: Los Siete Pecados Capitales",
+    "originalTitle": "Se7en",
+    "year": 1995,
+    "duration": 127,
+    "rating": 8.6,
+    "genres": [
+      "Suspenso"
+    ],
+    "director": "David Fincher",
+    "synopsis": "Un detective a punto de retirarse y su impulsivo reemplazo rastrean a un meticuloso asesino serial que escenifica sus crímenes según los siete pecados capitales.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BY2IzNzMxZjctZjUxZi00YzAxLTk3ZjMtODFjODdhMDU5NDM1XkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "prisoners",
+    "imdbId": "tt1392214",
+    "title": "La Sospecha",
+    "originalTitle": "Prisoners",
+    "year": 2013,
+    "duration": 153,
+    "rating": 8.2,
+    "genres": [
+      "Suspenso",
+      "Drama"
+    ],
+    "director": "Denis Villeneuve",
+    "synopsis": "Cuando dos niñas desaparecen en Día de Acción de Gracias, un padre desesperado toma la justicia por su mano mientras un detective sigue cada pista.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTg0NTIzMjQ1NV5BMl5BanBnXkFtZTcwNDc3MzM5OQ@@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "silence-of-the-lambs",
+    "imdbId": "tt0102926",
+    "title": "El Silencio de los Inocentes",
+    "originalTitle": "The Silence of the Lambs",
+    "year": 1991,
+    "duration": 118,
+    "rating": 8.6,
+    "genres": [
+      "Suspenso",
+      "Terror"
+    ],
+    "director": "Jonathan Demme",
+    "synopsis": "Una joven agente del FBI recurre a la mente brillante y peligrosa del psiquiatra encarcelado Hannibal Lecter para atrapar a otro asesino en serie.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNDdhOGJhYzctYzYwZC00YmI2LWI0MjctYjg4ODdlMDExYjBlXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "the-prestige",
+    "imdbId": "tt0482571",
+    "title": "El Gran Truco",
+    "originalTitle": "The Prestige",
+    "year": 2006,
+    "duration": 130,
+    "rating": 8.5,
+    "genres": [
+      "Suspenso",
+      "Drama"
+    ],
+    "director": "Christopher Nolan",
+    "synopsis": "En el Londres victoriano, dos ilusionistas rivales llevan su obsesión por crear el truco definitivo hasta consecuencias peligrosas y sorprendentes.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BOTZkZjUwZjgtZjk2MS00OWFkLWI0NmItNjUxN2U5YTMzODU4XkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "memento",
+    "imdbId": "tt0209144",
+    "title": "Memento",
+    "originalTitle": "Memento",
+    "year": 2000,
+    "duration": 113,
+    "rating": 8.4,
+    "genres": [
+      "Suspenso"
+    ],
+    "director": "Christopher Nolan",
+    "synopsis": "Un hombre incapaz de formar nuevos recuerdos usa notas, fotografías y tatuajes para rastrear al responsable de la muerte de su esposa.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMGQ3Y2Q4NjktN2E4Ny00Y2Q2LTliZDUtZTNiNjRhY2I0NGIyXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "zodiac",
+    "imdbId": "tt0443706",
+    "title": "Zodiaco",
+    "originalTitle": "Zodiac",
+    "year": 2007,
+    "duration": 157,
+    "rating": 7.7,
+    "genres": [
+      "Suspenso",
+      "Drama"
+    ],
+    "director": "David Fincher",
+    "synopsis": "A finales de los años sesenta, un caricaturista, un periodista y un detective se obsesionan con descifrar los mensajes del asesino que aterroriza San Francisco.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNDFkMTRkZmQtM2I0NC00NjJjLWJlMDctNTNiZWYxYzhjZDZiXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "oldboy",
+    "imdbId": "tt0364569",
+    "title": "Oldboy: Cinco Días para Vengarse",
+    "originalTitle": "Oldeuboi",
+    "year": 2003,
+    "duration": 120,
+    "rating": 8.3,
+    "genres": [
+      "Suspenso",
+      "Acción"
+    ],
+    "director": "Park Chan-wook",
+    "synopsis": "Tras pasar quince años encerrado en una habitación sin explicación, un hombre es liberado de pronto con cinco días para descubrir quién lo secuestró y por qué.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTAwNzNjYWItZmI0Ni00ZTcyLWIwNWMtZjlmNGMxZTEyYTJmXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "nightcrawler",
+    "imdbId": "tt2872718",
+    "title": "Primicia Mortal",
+    "originalTitle": "Nightcrawler",
+    "year": 2014,
+    "duration": 117,
+    "rating": 7.8,
+    "genres": [
+      "Suspenso",
+      "Drama"
+    ],
+    "director": "Dan Gilroy",
+    "synopsis": "Un oportunista nocturno descubre el negocio de grabar accidentes y crímenes en Los Ángeles, cruzando cada vez más límites éticos para conseguir la mejor toma.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYjMwMmI5MWQtOTU4OS00OTAyLTg0OTYtNmQ5YzExZTQ3ZWJhXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "contratiempo",
+    "imdbId": "tt4857264",
+    "title": "Contratiempo",
+    "originalTitle": "Contratiempo",
+    "year": 2016,
+    "duration": 106,
+    "rating": 8,
+    "genres": [
+      "Suspenso"
+    ],
+    "director": "Oriol Paulo",
+    "synopsis": "Un exitoso empresario acusado de asesinato contrata a una prestigiosa preparadora de testigos para reconstruir en una noche lo que realmente ocurrió.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYzZmOTc5ZjctMzAyZC00YmM1LThmNWUtM2UxNzFjMDcyYjAzXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "shawshank-redemption",
+    "imdbId": "tt0111161",
+    "title": "Sueño de Fuga",
+    "originalTitle": "The Shawshank Redemption",
+    "year": 1994,
+    "duration": 142,
+    "rating": 9.3,
+    "genres": [
+      "Drama"
+    ],
+    "director": "Frank Darabont",
+    "synopsis": "Condenado injustamente a cadena perpetua, un banquero forja una amistad inquebrantable dentro de prisión mientras mantiene viva la esperanza de libertad.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMDAyY2FhYjctNDc5OS00MDNlLThiMGUtY2UxYWVkNGY2ZjljXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "forrest-gump",
+    "imdbId": "tt0109830",
+    "title": "Forrest Gump",
+    "originalTitle": "Forrest Gump",
+    "year": 1994,
+    "duration": 142,
+    "rating": 8.8,
+    "genres": [
+      "Drama",
+      "Comedia"
+    ],
+    "director": "Robert Zemeckis",
+    "synopsis": "Con un corazón noble y una mirada inocente, Forrest atraviesa momentos históricos clave del siglo XX mientras nunca deja de pensar en su gran amor, Jenny.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNDYwNzVjMTItZmU5YS00YjQ5LTljYjgtMjY2NDVmYWMyNWFmXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "whiplash",
+    "imdbId": "tt2582802",
+    "title": "Whiplash: Música y Obsesión",
+    "originalTitle": "Whiplash",
+    "year": 2014,
+    "duration": 106,
+    "rating": 8.5,
+    "genres": [
+      "Drama"
+    ],
+    "director": "Damien Chazelle",
+    "synopsis": "Un ambicioso baterista de jazz ingresa al ensamble de un brillante pero implacable director dispuesto a llevarlo al límite para alcanzar la perfección.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMDFjOWFkYzktYzhhMC00NmYyLTkwY2EtYjViMDhmNzg0OGFkXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "the-godfather",
+    "imdbId": "tt0068646",
+    "title": "El Padrino",
+    "originalTitle": "The Godfather",
+    "year": 1972,
+    "duration": 175,
+    "rating": 9.2,
+    "genres": [
+      "Drama"
+    ],
+    "director": "Francis Ford Coppola",
+    "synopsis": "El patriarca de una poderosa familia mafiosa de Nueva York busca traspasar el control de su imperio a su hijo menor, que al principio se resiste a ese mundo.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNGEwYjgwOGQtYjg5ZS00Njc1LTk2ZGEtM2QwZWQ2NjdhZTE5XkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "fight-club",
+    "imdbId": "tt0137523",
+    "title": "El Club de la Pelea",
+    "originalTitle": "Fight Club",
+    "year": 1999,
+    "duration": 139,
+    "rating": 8.8,
+    "genres": [
+      "Drama",
+      "Suspenso"
+    ],
+    "director": "David Fincher",
+    "synopsis": "Un oficinista insomne conoce a un carismático vendedor de jabón con quien funda un club clandestino que pronto se convierte en algo fuera de control.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BOTgyOGQ1NDItNGU3Ny00MjU3LTg2YWEtNmEyYjBiMjI1Y2M5XkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "good-will-hunting",
+    "imdbId": "tt0119217",
+    "title": "En Busca del Destino",
+    "originalTitle": "Good Will Hunting",
+    "year": 1997,
+    "duration": 126,
+    "rating": 8.3,
+    "genres": [
+      "Drama"
+    ],
+    "director": "Gus Van Sant",
+    "synopsis": "Un joven conserje con un intelecto matemático extraordinario comienza sesiones con un terapeuta que lo ayuda a enfrentar sus miedos y su futuro.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNDdjZGQ5YzEtNTc2My00Mjc0LWFlMTctYzkwMzZlNzdiZWYzXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "dead-poets-society",
+    "imdbId": "tt0097165",
+    "title": "La Sociedad de los Poetas Muertos",
+    "originalTitle": "Dead Poets Society",
+    "year": 1989,
+    "duration": 128,
+    "rating": 8.1,
+    "genres": [
+      "Drama"
+    ],
+    "director": "Peter Weir",
+    "synopsis": "Un carismático profesor de literatura inspira a los alumnos de un estricto internado a pensar por sí mismos y vivir bajo la consigna de aprovechar el día.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMDYwNGVlY2ItMWYxMS00YjZiLWE5MTAtYWM5NWQ2ZWJjY2Q3XkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "oppenheimer",
+    "imdbId": "tt15398776",
+    "title": "Oppenheimer",
+    "originalTitle": "Oppenheimer",
+    "year": 2023,
+    "duration": 180,
+    "rating": 8.3,
+    "genres": [
+      "Drama",
+      "Suspenso"
+    ],
+    "director": "Christopher Nolan",
+    "synopsis": "La historia del físico teórico J. Robert Oppenheimer y su papel decisivo al frente del Proyecto Manhattan que cambió para siempre el rumbo del siglo XX.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BN2JkMDc5MGQtZjg3YS00NmFiLWIyZmQtZTJmNTM5MjVmYTQ4XkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "the-social-network",
+    "imdbId": "tt1285016",
+    "title": "Red Social",
+    "originalTitle": "The Social Network",
+    "year": 2010,
+    "duration": 120,
+    "rating": 7.8,
+    "genres": [
+      "Drama"
+    ],
+    "director": "David Fincher",
+    "synopsis": "En su dormitorio de Harvard, un brillante estudiante crea una red social que revoluciona internet mientras fractura sus amistades y desata batallas legales.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMjlkNTE5ZTUtNGEwNy00MGVhLThmZjMtZjU1NDE5Zjk1NDZkXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "green-book",
+    "imdbId": "tt6966692",
+    "title": "Green Book: Una Amistad sin Fronteras",
+    "originalTitle": "Green Book",
+    "year": 2018,
+    "duration": 130,
+    "rating": 8.2,
+    "genres": [
+      "Drama",
+      "Comedia"
+    ],
+    "director": "Peter Farrelly",
+    "synopsis": "Un rudo conductor italoamericano acepta llevar de gira por el sur de Estados Unidos a un refinado pianista afroamericano, dando inicio a una amistad inesperada.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNDU5YTNmMmItN2QxNy00OGQ0LTg5MTctNzFmYjEzZjcwN2UwXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "amores-perros",
+    "imdbId": "tt0245712",
+    "title": "Amores Perros",
+    "originalTitle": "Amores perros",
+    "year": 2000,
+    "duration": 154,
+    "rating": 8,
+    "genres": [
+      "Drama",
+      "Suspenso"
+    ],
+    "director": "Alejandro G. Iñárritu",
+    "synopsis": "Un aparatoso choque automovilístico en la Ciudad de México entrelaza las vidas de un joven enamorado, una modelo famosa y un ex guerrillero solitario.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BODE3MWE3YTUtMzAyNC00YmIwLWIwZmQtMzA5OTFiNmE0Y2IzXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "pulp-fiction",
+    "imdbId": "tt0110912",
+    "title": "Tiempos Violentos",
+    "originalTitle": "Pulp Fiction",
+    "year": 1994,
+    "duration": 154,
+    "rating": 8.9,
+    "genres": [
+      "Drama",
+      "Comedia"
+    ],
+    "director": "Quentin Tarantino",
+    "synopsis": "Las historias de dos sicarios filosóficos, un boxeador en apuros, la esposa de un gánster y dos ladrones se cruzan con humor negro y diálogos memorables.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYTViYTE3ZGQtNDBlMC00ZTAyLTkyODMtZGRiZDg0MjA2YThkXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "spider-verse-1",
+    "imdbId": "tt4633694",
+    "title": "Spider-Man: Un Nuevo Universo",
+    "originalTitle": "Spider-Man: Into the Spider-Verse",
+    "year": 2018,
+    "duration": 117,
+    "rating": 8.4,
+    "genres": [
+      "Animación",
+      "Acción"
+    ],
+    "director": "Bob Persichetti, Peter Ramsey y Rodney Rothman",
+    "synopsis": "Miles Morales descubre sus poderes arácnidos justo cuando un portal dimensional trae a Brooklyn a distintas versiones de Spider-Man de otros universos.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMjMwNDkxMTgzOF5BMl5BanBnXkFtZTgwNTkwNTQ3NjM@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "spider-verse-2",
+    "imdbId": "tt9362722",
+    "title": "Spider-Man: A Través del Spider-Verso",
+    "originalTitle": "Spider-Man: Across the Spider-Verse",
+    "year": 2023,
+    "duration": 140,
+    "rating": 8.5,
+    "genres": [
+      "Animación",
+      "Acción"
+    ],
+    "director": "Joaquim Dos Santos, Kemp Powers y Justin K. Thompson",
+    "synopsis": "Miles Morales se reencuentra con Gwen Stacy y viaja por el multiverso donde choca con una sociedad de héroes arácnidos sobre cómo proteger a quienes ama.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNThiZjA3MjItZGY5Ni00ZmJhLWEwN2EtOTBlYTA4Y2E0M2ZmXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "spirited-away",
+    "imdbId": "tt0245429",
+    "title": "El Viaje de Chihiro",
+    "originalTitle": "Sen to Chihiro no kamikakushi",
+    "year": 2001,
+    "duration": 125,
+    "rating": 8.6,
+    "genres": [
+      "Animación",
+      "Drama"
+    ],
+    "director": "Hayao Miyazaki",
+    "synopsis": "Una niña de diez años entra por accidente en un mundo mágico gobernado por espíritus y debe trabajar en una casa de baños para rescatar a sus padres.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNTEyNmEwOWUtYzkyOC00ZTQ4LTllZmUtMjk0Y2YwOGUzYjRiXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "coco",
+    "imdbId": "tt2380307",
+    "title": "Coco",
+    "originalTitle": "Coco",
+    "year": 2017,
+    "duration": 105,
+    "rating": 8.4,
+    "genres": [
+      "Animación",
+      "Drama"
+    ],
+    "director": "Lee Unkrich y Adrián Molina",
+    "synopsis": "A pesar de la prohibición musical de su familia, el joven Miguel viaja por accidente a la vibrante Tierra de los Muertos para descubrir su verdadera historia.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMDIyM2E2NTAtMzlhNy00ZGUxLWI1NjgtZDY5MzhiMDc5NGU3XkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "your-name",
+    "imdbId": "tt5311514",
+    "title": "Your Name (Tu Nombre)",
+    "originalTitle": "Kimi no na wa.",
+    "year": 2016,
+    "duration": 106,
+    "rating": 8.4,
+    "genres": [
+      "Animación",
+      "Romance"
+    ],
+    "director": "Makoto Shinkai",
+    "synopsis": "Una chica de pueblo y un chico de Tokio descubren que intercambian cuerpos al dormir y comienzan a dejarse mensajes hasta intentar conocerse en persona.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMjI1ODZkYTgtYTY3Yy00ZTJkLWFkOTgtZDUyYWM4MzQwNjk0XkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "ratatouille",
+    "imdbId": "tt0382932",
+    "title": "Ratatouille",
+    "originalTitle": "Ratatouille",
+    "year": 2007,
+    "duration": 111,
+    "rating": 8.1,
+    "genres": [
+      "Animación",
+      "Comedia"
+    ],
+    "director": "Brad Bird",
+    "synopsis": "Remy, una rata con un paladar extraordinario, forma una alianza secreta con un joven lavaplatos en uno de los restaurantes más famosos de París.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTMzODU0NTkxMF5BMl5BanBnXkFtZTcwMjQ4MzMzMw@@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "wall-e",
+    "imdbId": "tt0910970",
+    "title": "WALL-E",
+    "originalTitle": "WALL·E",
+    "year": 2008,
+    "duration": 98,
+    "rating": 8.4,
+    "genres": [
+      "Animación",
+      "Ciencia Ficción"
+    ],
+    "director": "Andrew Stanton",
+    "synopsis": "Tras siglos limpiando solo una Tierra abandonada, un pequeño robot compactador se enamora de una moderna sonda espacial y sigue sus pasos por la galaxia.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMjExMTg5OTU0NF5BMl5BanBnXkFtZTcwMjMxMzMzMw@@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "howls-moving-castle",
+    "imdbId": "tt0347149",
+    "title": "El Increíble Castillo Vagabundo",
+    "originalTitle": "Hauru no ugoku shiro",
+    "year": 2004,
+    "duration": 119,
+    "rating": 8.2,
+    "genres": [
+      "Animación",
+      "Romance"
+    ],
+    "director": "Hayao Miyazaki",
+    "synopsis": "Hechizada por una bruja celosa en el cuerpo de una anciana, la joven Sophie encuentra refugio en el castillo ambulante del misterioso mago Howl.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTY1OTg0MjE3MV5BMl5BanBnXkFtZTcwNTUxMTkyMQ@@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "shrek",
+    "imdbId": "tt0126029",
+    "title": "Shrek",
+    "originalTitle": "Shrek",
+    "year": 2001,
+    "duration": 90,
+    "rating": 7.9,
+    "genres": [
+      "Animación",
+      "Comedia"
+    ],
+    "director": "Andrew Adamson y Vicky Jenson",
+    "synopsis": "Para recuperar la paz de su pantano invadido por personajes de cuentos, un ogro gruñón acepta rescatar a una princesa acompañado por un burro parlanchín.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BN2FkMTRkNTUtYTI0NC00ZjI4LWI5MzUtMDFmOGY0NmU2OGY1XkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "up",
+    "imdbId": "tt1049413",
+    "title": "Up: Una Aventura de Altura",
+    "originalTitle": "Up",
+    "year": 2009,
+    "duration": 96,
+    "rating": 8.3,
+    "genres": [
+      "Animación",
+      "Comedia"
+    ],
+    "director": "Pete Docter y Bob Peterson",
+    "synopsis": "Un anciano vendedor de globos ata miles de globos a su casa para viajar a Sudamérica y cumplir una promesa, sin notar que lleva a un entusiasta niño explorador.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNmI1ZTc5MWMtMDYyOS00ZDc2LTkzOTAtNjQ4NWIxNjYyNDgzXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "the-incredibles",
+    "imdbId": "tt0317705",
+    "title": "Los Increíbles",
+    "originalTitle": "The Incredibles",
+    "year": 2004,
+    "duration": 115,
+    "rating": 8,
+    "genres": [
+      "Animación",
+      "Acción"
+    ],
+    "director": "Brad Bird",
+    "synopsis": "Obligada a llevar una vida suburbana común, una familia de superhéroes retirados debe volver a la acción junta para detener a un villano resentido.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTY5OTU0OTc2NV5BMl5BanBnXkFtZTcwMzU4MDcyMQ@@._V1_QL75_UX600_.jpg"
+  },
+  {
+    "id": "puss-in-boots-last-wish",
+    "imdbId": "tt3915174",
+    "title": "El Gato con Botas: El Último Deseo",
+    "originalTitle": "Puss in Boots: The Last Wish",
+    "year": 2022,
+    "duration": 102,
+    "rating": 7.8,
+    "genres": [
+      "Animación",
+      "Acción"
+    ],
+    "director": "Joel Crawford",
+    "synopsis": "Al descubrir que ya gastó ocho de sus nueve vidas, el Gato con Botas emprende una aventura para encontrar la mítica Estrella de los Deseos antes que sus rivales.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMzg0MWUzMjctYjVlOS00NzVjLWIwZDMtNzg1YzNkYzdjNTMwXkEyXkFqcGc@._V1_QL75_UX600_.jpg"
+  }
+]

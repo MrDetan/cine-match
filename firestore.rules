@@ -1,0 +1,292 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file is designed for CineMatch, a single-room
+// movie matching app using Firebase Anonymous Authentication and
+// Cloud Firestore Standard Edition ((default) database).
+//
+// Privacy Note: None of the collections below store PII (no emails,
+// phone numbers, addresses, or private credentials). `profiles` stores
+// only the participant's anonymous session display nickname so both
+// participants can see who is active in the room.
+//
+// Collection: profiles
+// Document ID: {uid} (must equal request.auth.uid)
+// Fields:
+//   - uid: string (required, immutable, must equal doc ID & request.auth.uid)
+//   - name: string (required, 1..30 chars) - display nickname
+//   - nameKey: string (required, 1..30 chars) - normalized nickname key
+//   - updatedAt: timestamp (required, must equal request.time / serverTimestamp())
+//
+// Collection: votes
+// Document ID: {voteId} (must equal "${request.auth.uid}__${movieId}")
+// Fields:
+//   - uid: string (required, immutable, must equal request.auth.uid)
+//   - userName: string (required, 1..30 chars) - denormalized voter display name
+//   - nameKey: string (required, 1..30 chars) - denormalized normalized name key
+//   - movieId: string (required, immutable, 1..80 chars, matches ^[a-z0-9-]+$)
+//   - choice: string (required, enum: 'like' | 'pass')
+//   - updatedAt: timestamp (required, must equal request.time / serverTimestamp())
+//
+// Collection: watched
+// Document ID: {movieId} (1..80 chars, matches ^[a-z0-9-]+$)
+// Fields:
+//   - movieId: string (required, immutable, must equal doc ID)
+//   - watched: bool (required) - whether the matched movie has been watched
+//   - markedBy: string (required, 1..30 chars) - display name of updater
+//   - markedByUid: string (required, must equal request.auth.uid)
+//   - updatedAt: timestamp (required, must equal request.time / serverTimestamp())
+//
+// Collection: customMovies
+// Document ID: {movieId} (8..80 chars, matches ^custom-[a-z0-9-]+$)
+// Fields:
+//   - id: string (required, immutable, must equal doc ID)
+//   - title: string (required, 1..120 chars)
+//   - year: int (required, 1900..2035)
+//   - duration: int (required, 1..600 minutes)
+//   - rating: int | float (required, 0..10)
+//   - genres: list<string> (required, 1..3 items, each item 1..40 chars)
+//   - director: string (required, 0..100 chars)
+//   - synopsis: string (required, 0..500 chars)
+//   - poster: string (required, 0..500 chars, '' or matches ^https://.*$)
+//   - addedBy: string (required, 1..30 chars) - display name of creator
+//   - addedByUid: string (required, immutable, must equal request.auth.uid)
+//   - createdAt: timestamp (required, immutable, must equal request.time on create)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated (including Firebase Anonymous Auth)
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the path identified by userId
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if the authenticated user owns the existing document via its uid field
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.uid;
+    }
+
+    // Verify uid field matches the authenticated caller on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid field is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate only allowed fields exist (blocks schema pollution)
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate exact set of allowed and required keys
+    function hasExactFields(fields) {
+      return hasOnlyAllowedFields(fields) && hasRequiredFields(fields);
+    }
+
+    // Validate immutable fields have not changed during an update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate a string value is within [minLen, maxLen]
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // Validate catalog or custom movie ID format (lowercase alphanumeric + hyphens)
+    function isValidMovieId(id) {
+      return id is string &&
+             id.size() >= 1 &&
+             id.size() <= 80 &&
+             id.matches('^[a-z0-9-]+$');
+    }
+
+    // Validate custom movie ID format (must start with 'custom-')
+    function isValidCustomMovieId(id) {
+      return id is string &&
+             id.size() >= 8 &&
+             id.size() <= 80 &&
+             id.matches('^custom-[a-z0-9-]+$');
+    }
+
+    // Validate optional poster URL (empty string or HTTPS URL, max 500 chars)
+    function isValidPosterUrl(url) {
+      return url is string &&
+             url.size() <= 500 &&
+             (url == '' || url.matches('^https://.*$'));
+    }
+
+    // Validate a single genre string element (prevents list type juggling & DoS)
+    function isValidGenreItem(item) {
+      return item is string && item.size() >= 1 && item.size() <= 40;
+    }
+
+    // Deep array validation for customMovies.genres (1..3 valid genre strings)
+    function isValidGenresList(genres) {
+      return genres is list &&
+             genres.size() >= 1 &&
+             genres.size() <= 3 &&
+             isValidGenreItem(genres[0]) &&
+             (genres.size() < 2 || isValidGenreItem(genres[1])) &&
+             (genres.size() < 3 || isValidGenreItem(genres[2]));
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update rules)
+    // ===============================================================
+
+    function isValidProfile(data, uid) {
+      return hasExactFields(['uid', 'name', 'nameKey', 'updatedAt']) &&
+             data.uid is string &&
+             data.uid == uid &&
+             data.uid == request.auth.uid &&
+             isValidString(data.name, 1, 30) &&
+             isValidString(data.nameKey, 1, 30) &&
+             data.updatedAt is timestamp &&
+             data.updatedAt == request.time;
+    }
+
+    function isValidVote(data, voteId) {
+      return hasExactFields(['uid', 'userName', 'nameKey', 'movieId', 'choice', 'updatedAt']) &&
+             data.uid is string &&
+             data.uid == request.auth.uid &&
+             isValidString(data.userName, 1, 30) &&
+             isValidString(data.nameKey, 1, 30) &&
+             isValidMovieId(data.movieId) &&
+             voteId == request.auth.uid + '__' + data.movieId &&
+             data.choice is string &&
+             data.choice in ['like', 'pass'] &&
+             data.updatedAt is timestamp &&
+             data.updatedAt == request.time;
+    }
+
+    function isValidWatched(data, movieId) {
+      return hasExactFields(['movieId', 'watched', 'markedBy', 'markedByUid', 'updatedAt']) &&
+             isValidMovieId(movieId) &&
+             data.movieId is string &&
+             data.movieId == movieId &&
+             data.watched is bool &&
+             isValidString(data.markedBy, 1, 30) &&
+             data.markedByUid is string &&
+             data.markedByUid == request.auth.uid &&
+             data.updatedAt is timestamp &&
+             data.updatedAt == request.time;
+    }
+
+    function isValidCustomMovie(data, movieId) {
+      return hasExactFields([
+               'id', 'title', 'year', 'duration', 'rating', 'genres',
+               'director', 'synopsis', 'poster', 'addedBy', 'addedByUid', 'createdAt'
+             ]) &&
+             isValidCustomMovieId(movieId) &&
+             data.id is string &&
+             data.id == movieId &&
+             isValidString(data.title, 1, 120) &&
+             data.year is int &&
+             data.year >= 1900 &&
+             data.year <= 2035 &&
+             data.duration is int &&
+             data.duration >= 1 &&
+             data.duration <= 600 &&
+             (data.rating is int || data.rating is float) &&
+             data.rating >= 0 &&
+             data.rating <= 10 &&
+             isValidGenresList(data.genres) &&
+             isValidString(data.director, 0, 100) &&
+             isValidString(data.synopsis, 0, 500) &&
+             isValidPosterUrl(data.poster) &&
+             isValidString(data.addedBy, 1, 30) &&
+             data.addedByUid is string &&
+             data.addedByUid == request.auth.uid &&
+             data.createdAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Participant profiles (anonymous session display names only; no PII)
+    match /profiles/{uid} {
+      allow read: if isAuthenticated();
+      allow create: if isOwner(uid) &&
+                       uidUnchanged() &&
+                       isValidProfile(request.resource.data, uid);
+      allow update: if isOwner(uid) &&
+                       isDocOwner() &&
+                       uidNotModified() &&
+                       areImmutableFieldsUnchanged(['uid']) &&
+                       isValidProfile(request.resource.data, uid);
+      allow delete: if isOwner(uid);
+    }
+
+    // Swipe votes keyed deterministically by ${uid}__${movieId}
+    match /votes/{voteId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() &&
+                       uidUnchanged() &&
+                       isValidVote(request.resource.data, voteId);
+      allow update: if isDocOwner() &&
+                       uidNotModified() &&
+                       areImmutableFieldsUnchanged(['uid', 'movieId']) &&
+                       isValidVote(request.resource.data, voteId);
+      allow delete: if isDocOwner();
+    }
+
+    // Shared watched status for matched movies (either participant can toggle)
+    match /watched/{movieId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() &&
+                       isValidWatched(request.resource.data, movieId);
+      allow update: if isAuthenticated() &&
+                       areImmutableFieldsUnchanged(['movieId']) &&
+                       isValidWatched(request.resource.data, movieId);
+      allow delete: if isAuthenticated() &&
+                       resource.data.markedByUid == request.auth.uid;
+    }
+
+    // User-added custom movies (creator-only updates & deletes)
+    match /customMovies/{movieId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() &&
+                       isValidCustomMovie(request.resource.data, movieId) &&
+                       request.resource.data.createdAt == request.time;
+      allow update: if isAuthenticated() &&
+                       resource.data.addedByUid == request.auth.uid &&
+                       areImmutableFieldsUnchanged(['id', 'addedByUid', 'createdAt']) &&
+                       isValidCustomMovie(request.resource.data, movieId);
+      allow delete: if isAuthenticated() &&
+                       resource.data.addedByUid == request.auth.uid;
+    }
+
+    // ===============================================================
+    // Default Deny
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
